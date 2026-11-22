@@ -26,8 +26,8 @@ const WEDDING_CONFIG = {
       {
         relation: "아버지",
         name: "진구영",
-        bank: "신한은행",
-        number: "110-123-456789",
+        bank: "산업은행",
+        number: "020 0403 4820 312",
         holder: "진구영"
       }
     ]
@@ -47,8 +47,8 @@ const WEDDING_CONFIG = {
       alive: true
     },
     account: {
-      bank: "카카오뱅크",
-      number: "3333-01-9876543",
+      bank: "신한은행",
+      number: "110525153357",
       holder: "박소현"
     },
     parentAccounts: [
