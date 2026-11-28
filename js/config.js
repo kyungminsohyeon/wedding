@@ -116,51 +116,128 @@ const WEDDING_CONFIG = {
   // 5. 갤러리 사진 목록
   gallery: [
     {
-      full: "assets/images/HO_00363.jpg",
-      opt: "assets/images/opt_HO_00363.jpg",
-      thumb: "assets/images/thumb_HO_00363.jpg",
+      full: "assets/images/wedding_01.jpg",
+      opt: "assets/images/wedding_01.jpg",
+      thumb: "assets/images/wedding_01.jpg",
       alt: "웨딩 화보 1",
       aspect: "portrait"
     },
     {
-      full: "assets/images/HO_00462.jpg",
-      opt: "assets/images/opt_HO_00462.jpg",
-      thumb: "assets/images/thumb_HO_00462.jpg",
+      full: "assets/images/wedding_02.jpg",
+      opt: "assets/images/wedding_02.jpg",
+      thumb: "assets/images/wedding_02.jpg",
       alt: "웨딩 화보 2",
-      aspect: "landscape"
-    },
-    {
-      full: "assets/images/HO_01063.jpg",
-      opt: "assets/images/opt_HO_01063.jpg",
-      thumb: "assets/images/thumb_HO_01063.jpg",
-      alt: "웨딩 화보 3",
       aspect: "portrait"
     },
     {
-      full: "assets/images/HO_01402.jpg",
-      opt: "assets/images/opt_HO_01402.jpg",
-      thumb: "assets/images/thumb_HO_01402.jpg",
-      alt: "웨딩 화보 4",
+      full: "assets/images/wedding_03.jpg",
+      opt: "assets/images/wedding_03.jpg",
+      thumb: "assets/images/wedding_03.jpg",
+      alt: "웨딩 화보 3",
       aspect: "landscape"
     },
     {
-      full: "assets/images/HO_01438.jpg",
-      opt: "assets/images/opt_HO_01438.jpg",
-      thumb: "assets/images/thumb_HO_01438.jpg",
+      full: "assets/images/wedding_04.jpg",
+      opt: "assets/images/wedding_04.jpg",
+      thumb: "assets/images/wedding_04.jpg",
+      alt: "웨딩 화보 4",
+      aspect: "portrait"
+    },
+    {
+      full: "assets/images/wedding_05.jpg",
+      opt: "assets/images/wedding_05.jpg",
+      thumb: "assets/images/wedding_05.jpg",
       alt: "웨딩 화보 5",
       aspect: "portrait"
     },
     {
-      full: "assets/images/HO_01453.jpg",
-      opt: "assets/images/opt_HO_01453.jpg",
-      thumb: "assets/images/thumb_HO_01453.jpg",
+      full: "assets/images/wedding_06.jpg",
+      opt: "assets/images/wedding_06.jpg",
+      thumb: "assets/images/wedding_06.jpg",
       alt: "웨딩 화보 6",
+      aspect: "landscape"
+    },
+    {
+      full: "assets/images/wedding_07.jpg",
+      opt: "assets/images/wedding_07.jpg",
+      thumb: "assets/images/wedding_07.jpg",
+      alt: "웨딩 화보 7",
+      aspect: "portrait"
+    },
+    {
+      full: "assets/images/wedding_08.jpg",
+      opt: "assets/images/wedding_08.jpg",
+      thumb: "assets/images/wedding_08.jpg",
+      alt: "웨딩 화보 8",
+      aspect: "portrait"
+    },
+    {
+      full: "assets/images/wedding_09.jpg",
+      opt: "assets/images/wedding_09.jpg",
+      thumb: "assets/images/wedding_09.jpg",
+      alt: "웨딩 화보 9",
+      aspect: "portrait"
+    },
+    {
+      full: "assets/images/wedding_10.jpg",
+      opt: "assets/images/wedding_10.jpg",
+      thumb: "assets/images/wedding_10.jpg",
+      alt: "웨딩 화보 10",
+      aspect: "landscape"
+    },
+    {
+      full: "assets/images/wedding_11.jpg",
+      opt: "assets/images/wedding_11.jpg",
+      thumb: "assets/images/wedding_11.jpg",
+      alt: "웨딩 화보 11",
+      aspect: "portrait"
+    },
+    {
+      full: "assets/images/wedding_12.jpg",
+      opt: "assets/images/wedding_12.jpg",
+      thumb: "assets/images/wedding_12.jpg",
+      alt: "웨딩 화보 12",
+      aspect: "landscape"
+    },
+    {
+      full: "assets/images/wedding_13.jpg",
+      opt: "assets/images/wedding_13.jpg",
+      thumb: "assets/images/wedding_13.jpg",
+      alt: "웨딩 화보 13",
+      aspect: "portrait"
+    },
+    {
+      full: "assets/images/wedding_14.jpg",
+      opt: "assets/images/wedding_14.jpg",
+      thumb: "assets/images/wedding_14.jpg",
+      alt: "웨딩 화보 14",
+      aspect: "portrait"
+    },
+    {
+      full: "assets/images/wedding_15.jpg",
+      opt: "assets/images/wedding_15.jpg",
+      thumb: "assets/images/wedding_15.jpg",
+      alt: "웨딩 화보 15",
+      aspect: "portrait"
+    },
+    {
+      full: "assets/images/wedding_16.jpg",
+      opt: "assets/images/wedding_16.jpg",
+      thumb: "assets/images/wedding_16.jpg",
+      alt: "웨딩 화보 16",
+      aspect: "portrait"
+    },
+    {
+      full: "assets/images/wedding_17.jpg",
+      opt: "assets/images/wedding_17.jpg",
+      thumb: "assets/images/wedding_17.jpg",
+      alt: "웨딩 화보 17",
       aspect: "portrait"
     }
   ],
 
-  coverImage: "assets/images/opt_HO_00363.jpg",
-  coverImageFull: "assets/images/HO_00363.jpg"
+  coverImage: "assets/images/wedding_01.jpg",
+  coverImageFull: "assets/images/wedding_01.jpg"
 };
 
 if (typeof window !== 'undefined') {
