@@ -14,7 +14,11 @@ function initApp() {
   renderContentFromConfig();
   initTheme();
   initBgm();
+  initFallingPetals();
+  initIntroEnvelope();
   initCountdownAndCalendar();
+  initCalendarActions();
+  initThankyouMode();
   initGallery();
   initAccordions();
   initContactModal();
@@ -137,9 +141,14 @@ function renderAccounts(cfg) {
           <span class="account-owner">신랑 ${cfg.groom.name}</span>
           <span class="account-details">${cfg.groom.account.bank} ${cfg.groom.account.number}</span>
         </div>
-        <button class="copy-btn" onclick="copyToClipboard('${cfg.groom.account.bank} ${cfg.groom.account.number}', '신랑 ${cfg.groom.name} 계좌번호가 복사되었습니다.')">
-          복사
-        </button>
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <a href="https://qr.kakaopay.com" target="_blank" rel="noopener noreferrer" class="kakaopay-btn" title="카카오페이 송금">
+            <span>Pay</span>
+          </a>
+          <button class="copy-btn" onclick="copyToClipboard('${cfg.groom.account.bank} ${cfg.groom.account.number}', '신랑 ${cfg.groom.name} 계좌번호가 복사되었습니다.')">
+            복사
+          </button>
+        </div>
       </div>
     `;
 
@@ -167,9 +176,14 @@ function renderAccounts(cfg) {
           <span class="account-owner">신부 ${cfg.bride.name}</span>
           <span class="account-details">${cfg.bride.account.bank} ${cfg.bride.account.number}</span>
         </div>
-        <button class="copy-btn" onclick="copyToClipboard('${cfg.bride.account.bank} ${cfg.bride.account.number}', '신부 ${cfg.bride.name} 계좌번호가 복사되었습니다.')">
-          복사
-        </button>
+        <div style="display: flex; gap: 6px; align-items: center;">
+          <a href="https://qr.kakaopay.com" target="_blank" rel="noopener noreferrer" class="kakaopay-btn" title="카카오페이 송금">
+            <span>Pay</span>
+          </a>
+          <button class="copy-btn" onclick="copyToClipboard('${cfg.bride.account.bank} ${cfg.bride.account.number}', '신부 ${cfg.bride.name} 계좌번호가 복사되었습니다.')">
+            복사
+          </button>
+        </div>
       </div>
     `;
 
@@ -743,7 +757,7 @@ function initShare() {
           title: `${cfg.groom.name} & ${cfg.bride.name}의 모바일 청첩장`,
           text: `저희 두 사람의 새로운 시작을 함께 축복해 주세요.`,
           url: window.location.href
-        }).catch(() => { });
+        }).catch(() => {});
       } else {
         copyToClipboard(window.location.href, '청첩장 링크가 복사되었습니다. 카카오톡이나 메시지로 공유해 보세요!');
       }
@@ -754,7 +768,7 @@ function initShare() {
 /**
  * 클립보드 복사 헬퍼 함수
  */
-window.copyToClipboard = function (text, successMsg = '복사되었습니다.') {
+window.copyToClipboard = function(text, successMsg = '복사되었습니다.') {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => {
       showToast(successMsg);
@@ -848,3 +862,214 @@ function escapeHtml(string) {
   };
   return String(string).replace(/[&<>"'\/]/g, s => entityMap[s]);
 }
+
+/**
+ * 12. 프리미엄 실링 왁스 봉투 인트로 (살롱드레터 3번 변형)
+ */
+function initIntroEnvelope() {
+  const overlay = document.getElementById('introEnvelope');
+  const openBtn = document.getElementById('sealOpenBtn');
+  if (!overlay) return;
+
+  const hasOpened = sessionStorage.getItem('wedding_intro_opened');
+  if (hasOpened === 'true') {
+    overlay.classList.add('opened');
+    return;
+  }
+
+  function handleOpenEnvelope(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    if (overlay.classList.contains('opened')) return;
+    
+    overlay.classList.add('opened');
+    sessionStorage.setItem('wedding_intro_opened', 'true');
+
+    // 봉투 열릴 때 BGM 부드럽게 자동 시작 시도
+    if (window.weddingAudio && !window.weddingAudio.isPlaying) {
+      const bgmBtn = document.getElementById('bgmBtn');
+      const playing = window.weddingAudio.toggle();
+      if (playing && bgmBtn) {
+        bgmBtn.classList.add('playing');
+        bgmBtn.querySelector('.bgm-label').textContent = 'BGM ON';
+      }
+    }
+  }
+
+  if (openBtn) {
+    openBtn.addEventListener('click', handleOpenEnvelope);
+    openBtn.addEventListener('touchend', handleOpenEnvelope);
+  }
+
+  // 실링 버튼 외에 봉투 카드 어디를 터치해도 자연스럽게 열리도록 보조
+  const card = overlay.querySelector('.envelope-card');
+  if (card) {
+    card.addEventListener('click', handleOpenEnvelope);
+    card.addEventListener('touchend', handleOpenEnvelope);
+  }
+}
+
+/**
+ * 13. 겨울 끝자락 ~ 봄맞이 꽃잎 / 눈꽃 캔버스 애니메이션 (살롱드레터 2번 변형)
+ */
+function initFallingPetals() {
+  const canvas = document.getElementById('fallingCanvas');
+  const toggleBtn = document.getElementById('petalToggleBtn');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let animationId = null;
+  let isRunning = true;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // 2월 28일 계절감: 은은한 하얀 눈꽃 파티클 + 살랑이는 연분홍 벚꽃잎의 조화
+  const particles = [];
+  const particleCount = 28;
+
+  for (let i = 0; i < particleCount; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      radius: Math.random() * 4 + 2,
+      speedY: Math.random() * 0.8 + 0.4,
+      speedX: Math.sin(Math.random()) * 0.5,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.02,
+      // 70%는 벚꽃잎, 30%는 반짝이는 하얀 눈송이
+      isSnow: Math.random() < 0.3,
+      alpha: Math.random() * 0.5 + 0.3
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.globalAlpha = p.alpha;
+
+      if (p.isSnow) {
+        // 부드러운 눈송이
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(0, 0, p.radius * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // 은은한 봄맞이 꽃잎
+        ctx.fillStyle = '#F4D8DC';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.radius * 1.4, p.radius * 0.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+
+      p.y += p.speedY;
+      p.x += Math.sin(p.angle) * 0.4;
+      p.angle += p.spin;
+
+      if (p.y > canvas.height + 10) {
+        p.y = -10;
+        p.x = Math.random() * canvas.width;
+      }
+      if (p.x > canvas.width + 10) p.x = -10;
+      if (p.x < -10) p.x = canvas.width + 10;
+    });
+
+    if (isRunning) {
+      animationId = requestAnimationFrame(draw);
+    }
+  }
+
+  animationId = requestAnimationFrame(draw);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      isRunning = !isRunning;
+      if (isRunning) {
+        toggleBtn.classList.remove('off');
+        animationId = requestAnimationFrame(draw);
+      } else {
+        toggleBtn.classList.add('off');
+        cancelAnimationFrame(animationId);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    });
+  }
+}
+
+/**
+ * 14. 캘린더 일정 등록 (구글 캘린더 & 애플 캘린더 .ics)
+ */
+function initCalendarActions() {
+  const btnGoogle = document.getElementById('btnGoogleCalendar');
+  const btnIcs = document.getElementById('btnIcsCalendar');
+  const cfg = getConfig();
+  if (!cfg) return;
+
+  const title = encodeURIComponent(`${cfg.groom.name} & ${cfg.bride.name} 결혼식`);
+  const details = encodeURIComponent(`진경민 & 박소현의 결혼식에 초대합니다.\n장소: ${cfg.venue.name} ${cfg.venue.hall}\n주소: ${cfg.venue.address}`);
+  const location = encodeURIComponent(`${cfg.venue.name} (${cfg.venue.address})`);
+
+  // 2027.02.28 11:00 ~ 13:00 KST (UTC: 20270228T020000Z ~ 20270228T040000Z)
+  const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270228T020000Z/20270228T040000Z&details=${details}&location=${location}`;
+
+  if (btnGoogle) {
+    btnGoogle.href = gcalUrl;
+  }
+
+  if (btnIcs) {
+    btnIcs.addEventListener('click', () => {
+      const icsData = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Kyungmin & Sohyeon//Wedding//KO',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270228T020000Z',
+        'DTEND:20270228T040000Z',
+        `SUMMARY:${cfg.groom.name} & ${cfg.bride.name} 결혼식`,
+        `DESCRIPTION:${cfg.venue.name} ${cfg.venue.hall}에서 열리는 결혼식입니다.`,
+        `LOCATION:${cfg.venue.name} (${cfg.venue.address})`,
+        'STATUS:CONFIRMED',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = window.URL.createObjectURL(blob);
+      link.setAttribute('download', 'kyungmin-sohyeon-wedding.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('캘린더 일정이 다운로드되었습니다.');
+    });
+  }
+}
+
+/**
+ * 15. 예식일 이후 감사장 모드 자동 전환 (2027.02.28 13:00 이후)
+ */
+function initThankyouMode() {
+  const banner = document.getElementById('thankyouBanner');
+  if (!banner) return;
+
+  const weddingEnd = new Date('2027-02-28T13:00:00+09:00');
+  const now = new Date();
+
+  if (now > weddingEnd) {
+    banner.classList.add('active');
+  }
+}
+

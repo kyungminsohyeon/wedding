@@ -236,8 +236,8 @@ const WEDDING_CONFIG = {
     }
   ],
 
-  coverImage: "assets/images/wedding_01.jpg",
-  coverImageFull: "assets/images/wedding_01.jpg"
+  coverImage: "assets/images/wedding_03.jpg",
+  coverImageFull: "assets/images/wedding_03.jpg"
 };
 
 if (typeof window !== 'undefined') {
