@@ -531,6 +531,13 @@ body::before {
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
+  background: var(--bg-secondary);
+  transition: aspect-ratio 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 가로 와이드 메인 사진일 때 인물이 잘리지 않는 황금 와이드 비율 (3:2) */
+.hero-photo-wrapper.is-landscape {
+  aspect-ratio: 3 / 2;
 }
 
 .hero-photo {
@@ -987,6 +994,7 @@ section {
   display: flex;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   width: 100%;
+  align-items: center;
 }
 
 .gallery-slide {
@@ -995,6 +1003,13 @@ section {
   aspect-ratio: 3 / 4;
   position: relative;
   cursor: pointer;
+  background: var(--bg-secondary);
+  transition: aspect-ratio 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 가로 사진일 때 인물이 절대 잘리지 않도록 3:2 비율 및 contain/cover 최적화 */
+.gallery-slide.is-landscape {
+  aspect-ratio: 3 / 2;
 }
 
 .gallery-slide img {
@@ -1068,7 +1083,7 @@ section {
 }
 
 .gallery-item.span-2 img {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
 }
 
 .gallery-item:hover img {

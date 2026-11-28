@@ -65,9 +65,26 @@ function renderContentFromConfig() {
 
   // Cover Image
   const heroImg = document.getElementById('heroCoverImg');
+  const heroWrapper = document.querySelector('.hero-photo-wrapper');
   if (heroImg && cfg.coverImage) {
     heroImg.src = cfg.coverImage;
     heroImg.alt = `${cfg.groom.name} & ${cfg.bride.name}`;
+
+    // 메인 커버 사진의 가로/세로 비율 확인 후 스마트 적응형 클래스 부여
+    const checkCoverAspect = () => {
+      if (heroImg.naturalWidth && heroImg.naturalHeight) {
+        if (heroImg.naturalWidth > heroImg.naturalHeight) {
+          heroWrapper?.classList.add('is-landscape');
+        } else {
+          heroWrapper?.classList.remove('is-landscape');
+        }
+      }
+    };
+    if (heroImg.complete) {
+      checkCoverAspect();
+    } else {
+      heroImg.onload = checkCoverAspect;
+    }
   }
 
   // Greeting Message
@@ -350,7 +367,7 @@ function initGallery() {
     sliderContainer.innerHTML = '';
     cfg.gallery.forEach((item, index) => {
       const slide = document.createElement('div');
-      slide.className = 'gallery-slide';
+      slide.className = `gallery-slide ${item.aspect === 'landscape' ? 'is-landscape' : ''}`;
       slide.innerHTML = `<img src="${item.opt}" alt="${item.alt}" loading="lazy" />`;
       slide.addEventListener('click', () => openLightbox(index));
       sliderContainer.appendChild(slide);
