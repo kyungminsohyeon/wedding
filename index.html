@@ -32,11 +32,32 @@
 
 <body>
 
+  <!-- 2. 겨울 끝자락 ~ 봄맞이 꽃잎 / 눈꽃 캔버스 -->
+  <canvas id="fallingCanvas"></canvas>
+
+  <!-- 3. 첫 진입 프리미엄 실링 왁스 봉투 인트로 화면 -->
+  <div class="intro-envelope-overlay" id="introEnvelope">
+    <div class="envelope-card">
+      <p class="envelope-sub">Wedding Invitation</p>
+      <h3 class="envelope-title">진경민 & 박소현</h3>
+      <button class="envelope-seal-btn" id="sealOpenBtn" aria-label="청첩장 열기">
+        <span class="seal-icon">🌿</span>
+        <span class="seal-text">OPEN</span>
+      </button>
+      <p class="envelope-hint">실링을 터치하여 청첩장을 열어보세요</p>
+    </div>
+  </div>
+
   <!-- Main Application Wrapper -->
   <main class="app-container">
 
-    <!-- Top Floating Navigation (BGM Only) -->
-    <header class="top-nav">
+    <!-- Top Floating Navigation (BGM & Petal Control) -->
+    <header class="top-nav" style="gap: 8px;">
+      <!-- 꽃잎/눈꽃 효과 토글 -->
+      <button class="petal-toggle-btn" id="petalToggleBtn" title="꽃잎/눈꽃 효과 켜기/끄기" aria-label="꽃잎 효과 토글">
+        🌸
+      </button>
+
       <!-- 감미로운 웨딩 BGM 플레이어 토글 -->
       <button class="bgm-btn" id="bgmBtn" aria-label="배경음악 재생/정지">
         <div class="bgm-disc">
@@ -47,6 +68,12 @@
         <span class="bgm-label">BGM</span>
       </button>
     </header>
+
+    <!-- 10. 예식 후 자동 활성화되는 감사장 배너 -->
+    <div class="thankyou-banner" id="thankyouBanner">
+      <h4>소중한 축복에 마음 깊이 감사드립니다</h4>
+      <p>저희 두 사람의 새로운 시작을 함께 축복해 주신 모든 분들의 따뜻한 마음을 평생 잊지 않고 행복하게 잘 살겠습니다.</p>
+    </div>
 
     <!-- =======================================================================
          1. HERO COVER SECTION (페이지시스터즈 화보/포스터형 메인 커버)
@@ -185,6 +212,25 @@
           <p class="countdown-banner" id="countdownBanner">
             경민 & 소현의 결혼식이 <strong>00일</strong> 남았습니다.
           </p>
+
+          <!-- 8. 캘린더 일정 등록 액션 바 -->
+          <div class="calendar-action-bar">
+            <a href="#" id="btnGoogleCalendar" target="_blank" rel="noopener noreferrer" class="cal-act-btn">
+              <span>📅 구글 캘린더 등록</span>
+            </a>
+            <button type="button" id="btnIcsCalendar" class="cal-act-btn">
+              <span>🍏 애플/기기 캘린더 (.ics)</span>
+            </button>
+          </div>
+
+          <!-- 9. 2월 28일 서울 서초 날씨 안내 카드 -->
+          <div class="weather-info-box">
+            <div class="weather-icon-wrap">🌤️</div>
+            <div class="weather-content">
+              <h5>예식 당일 날씨 & 안내</h5>
+              <p>2월 말 서초동의 맑고 온화한 초봄 날씨가 예상됩니다. 실내 연회장이 쾌적하게 준비되어 있습니다.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -84,7 +84,285 @@ body {
   word-break: keep-all;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  position: relative;
 }
+
+/* 1. 고급 코튼 / 한지 종이 질감 오버레이 (Paper Texture) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 2. 겨울 끝자락 ~ 봄맞이 꽃잎/눈꽃 캔버스 */
+#fallingCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 998;
+}
+
+/* 3. 첫 진입 프리미엄 실링 왁스 봉투 인트로 모달 */
+.intro-envelope-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 42, 38, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+}
+
+.intro-envelope-overlay.opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-card {
+  width: 100%;
+  max-width: 360px;
+  background: #FCFAF7;
+  border-radius: 18px;
+  padding: 40px 24px 34px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(222, 228, 223, 0.8);
+  position: relative;
+  transform: translateY(0) scale(1);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro-envelope-overlay.opened .envelope-card {
+  transform: translateY(30px) scale(0.92);
+}
+
+.envelope-sub {
+  font-family: var(--font-script);
+  font-size: 26px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.envelope-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 3px;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 24px;
+}
+
+.envelope-seal-btn {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #889C8C 0%, #5F7464 60%, #46574A 100%);
+  box-shadow: 0 8px 20px rgba(95, 116, 100, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  color: #F7F8F5;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.envelope-seal-btn::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+}
+
+.envelope-seal-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 12px 25px rgba(95, 116, 100, 0.5);
+}
+
+.envelope-seal-btn:active {
+  transform: scale(0.96);
+}
+
+.seal-icon {
+  font-size: 20px;
+  margin-bottom: 2px;
+}
+
+.seal-text {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+.envelope-hint {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  letter-spacing: 0.5px;
+}
+
+/* 꽃잎/눈꽃 토글 버튼 (BGM 버튼 옆) */
+.petal-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.25s ease;
+}
+
+.petal-toggle-btn.off {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+/* 캘린더 등록 & 날씨 위젯 바 */
+.calendar-action-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.cal-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-decoration: none;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.cal-act-btn:active {
+  transform: scale(0.97);
+  background: var(--border-color);
+}
+
+/* 9. 날씨 위젯 카드 */
+.weather-info-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.weather-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.weather-content h5 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.weather-content p {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* 7. 카카오페이 송금 버튼 */
+.kakaopay-btn {
+  background-color: #FEE500;
+  color: #191919;
+  border: 1px solid #E6CE00;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.kakaopay-btn:active {
+  transform: scale(0.94);
+  background-color: #E6CE00;
+}
+
+/* 10. 예식 당일 이후 감사장 모드 알림 배너 */
+.thankyou-banner {
+  display: none;
+  background: linear-gradient(135deg, #5F7464 0%, #46574A 100%);
+  color: #fff;
+  padding: 24px 20px;
+  margin-bottom: 24px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.thankyou-banner.active {
+  display: block;
+}
+
+.thankyou-banner h4 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.thankyou-banner p {
+  font-size: 13px;
+  opacity: 0.92;
+  line-height: 1.6;
+}
+
 
 /* App Wrapper (Mobile Viewport) */
 .app-container {
