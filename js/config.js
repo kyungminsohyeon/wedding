@@ -111,17 +111,17 @@ const WEDDING_CONFIG = {
 
 저희의 새로운 시작을 함께 축복해 주시면
 더없는 기쁨으로 간직하겠습니다.`,
-    englishMessage: `At the gentle threshold where winter yields to spring,
-two hearts who have walked different paths
-now choose to look in the same direction and journey forward as one.
+    englishMessage: `As winter draws to a close and the first whispers of spring arrive, 
+two hearts who have walked different paths now 
+choose to look in the same direction and journey forward as one.
 
 With love and respect for one another, 
 we promise to be a source of warmth and comfort, 
 standing by each other's side through life's joys and sorrows.
 
 It would mean the world to us 
-if you would join us in celebrating and blessing 
-the beginning of our new journey together.`
+if you would join us in celebrating 
+and blessing the beginning of our new journey together.`
   },
 
   // 5. 갤러리 사진 목록
