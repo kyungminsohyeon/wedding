@@ -218,6 +218,93 @@ body::before {
   letter-spacing: 0.5px;
 }
 
+/* ==========================================================================
+   영어 모드 폰트 오버라이드 (Cormorant Garamond — badge-names와 동일)
+   ========================================================================== */
+
+/* 영어일 때 본문/UI 전반을 Cormorant Garamond로 */
+html[lang="en"] body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size-adjust: 0.5;
+}
+
+/* 본문 텍스트 */
+html[lang="en"] .greeting-text,
+html[lang="en"] .greeting-quote,
+html[lang="en"] .section-title,
+html[lang="en"] .hero-couple-names,
+html[lang="en"] .hero-date-venue,
+html[lang="en"] .hero-subtitle,
+html[lang="en"] .family-parents,
+html[lang="en"] .family-relation,
+html[lang="en"] .family-child,
+html[lang="en"] .venue-name,
+html[lang="en"] .venue-hall,
+html[lang="en"] .venue-address,
+html[lang="en"] .venue-address-detail,
+html[lang="en"] .transport-text,
+html[lang="en"] .transport-tag,
+html[lang="en"] .account-owner,
+html[lang="en"] .account-details,
+html[lang="en"] .account-desc,
+html[lang="en"] .rsvp-desc,
+html[lang="en"] .countdown-banner,
+html[lang="en"] .countdown-title,
+html[lang="en"] .count-label,
+html[lang="en"] .weather-content h5,
+html[lang="en"] .weather-content p,
+html[lang="en"] .thankyou-banner h4,
+html[lang="en"] .thankyou-banner p,
+html[lang="en"] .footer-quote,
+html[lang="en"] .footer-copy {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* 버튼 / UI 라벨도 Cormorant로 */
+html[lang="en"] .section-tag,
+html[lang="en"] .contact-trigger-btn,
+html[lang="en"] .cal-act-btn span,
+html[lang="en"] .share-btn,
+html[lang="en"] .copy-btn,
+html[lang="en"] .copy-address-btn,
+html[lang="en"] .navi-btn span,
+html[lang="en"] .accordion-title,
+html[lang="en"] .modal-sheet-title,
+html[lang="en"] .contact-role,
+html[lang="en"] .lang-toggle-btn,
+html[lang="en"] .bgm-label,
+html[lang="en"] .envelope-hint,
+html[lang="en"] .envelope-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* 영어 본문 폰트 크기 소폭 확대 (Cormorant Garamond는 기본적으로 작게 보임) */
+html[lang="en"] .greeting-text {
+  font-size: 17px;
+  line-height: 2;
+  letter-spacing: 0.3px;
+}
+
+html[lang="en"] .section-title {
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+html[lang="en"] .section-tag {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+}
+
+html[lang="en"] .contact-trigger-btn,
+html[lang="en"] .cal-act-btn span,
+html[lang="en"] .accordion-title,
+html[lang="en"] .share-btn,
+html[lang="en"] .copy-btn,
+html[lang="en"] .copy-address-btn {
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
 /* 언어 변경 (KR | EN) 토글 버튼 */
 .lang-toggle-btn {
   display: flex;
