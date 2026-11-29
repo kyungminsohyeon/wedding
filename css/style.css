@@ -1829,6 +1829,24 @@ section {
 }
 
 /* ==========================================================================
+   영문 페이지 (html[lang="en"]) 배경색 번갈아 나오기 (Zebra pattern) 최적화
+   - 영문 페이지에서는 #account 섹션이 빠지므로, #location이 primary가 되어 번갈아 나오도록 조정
+   - Korean : hero(pri) -> greeting(pri) -> calendar(sec) -> gallery(pri) -> location(sec) -> rsvp(pri) -> account(sec) -> share(pri) -> footer(sec)
+   - English: hero(pri) -> greeting(pri) -> calendar(sec) -> gallery(pri) -> location(pri) -> rsvp(sec) -> share(pri) -> footer(sec)
+   ========================================================================== */
+html[lang="en"] .location-section {
+  background-color: var(--bg-primary);
+}
+
+html[lang="en"] .rsvp-section {
+  background-color: var(--bg-secondary);
+}
+
+html[lang="en"] .rsvp-card {
+  background-color: var(--bg-card);
+}
+
+/* ==========================================================================
    11. MODALS & LIGHTBOX & TOAST
    ========================================================================== */
 /* Lightbox */
