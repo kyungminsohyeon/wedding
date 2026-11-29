@@ -296,15 +296,31 @@ function initBgm() {
   const bgmBtn = document.getElementById('bgmBtn');
   if (!bgmBtn) return;
 
-  // 배경 음악 파일 경로 설정
-  const bgmSrc = 'assets/bgm.mp3'; // 실제 오디오 파일 경로로 변경
+  const bgmSrc = 'assets/bgm.mp3';
 
-  // 배경 음악 재생
+  // 음원 버퍼를 미리 로드하여 첫 재생 지연 방지 (오디오 컨텍스트는 사용자 제스처 시 활성화)
   if (window.weddingAudio) {
-    window.weddingAudio.playBackgroundMusic(bgmSrc);
+    window.weddingAudio.loadAudioBuffer(bgmSrc);
   }
 
-  bgmBtn.addEventListener('click', () => {
+  // 첫 화면 클릭/터치 시 브라우저 정책에 의해 대기 중인 오디오를 부드럽게 시작
+  const startAudioOnFirstGesture = () => {
+    if (window.weddingAudio && !window.weddingAudio.isPlaying) {
+      const playing = window.weddingAudio.play(bgmSrc);
+      bgmBtn.classList.add('playing');
+      if (bgmBtn.querySelector('.bgm-label')) {
+        bgmBtn.querySelector('.bgm-label').textContent = TRANSLATIONS[currentLanguage].bgmOn;
+      }
+    }
+    window.removeEventListener('click', startAudioOnFirstGesture);
+    window.removeEventListener('touchend', startAudioOnFirstGesture);
+  };
+
+  window.addEventListener('click', startAudioOnFirstGesture, { once: true });
+  window.addEventListener('touchend', startAudioOnFirstGesture, { once: true });
+
+  bgmBtn.addEventListener('click', (e) => {
+    e.stopPropagation(); // 첫 제스처 리스너와 충돌 방지
     if (window.weddingAudio) {
       const playing = window.weddingAudio.toggle(bgmSrc);
       if (playing) {
@@ -995,10 +1011,12 @@ function initIntroEnvelope() {
     // 봉투 열릴 때 BGM 부드럽게 자동 시작 시도
     if (window.weddingAudio && !window.weddingAudio.isPlaying) {
       const bgmBtn = document.getElementById('bgmBtn');
-      const playing = window.weddingAudio.toggle();
-      if (playing && bgmBtn) {
+      window.weddingAudio.play('assets/bgm.mp3');
+      if (bgmBtn) {
         bgmBtn.classList.add('playing');
-        bgmBtn.querySelector('.bgm-label').textContent = 'BGM ON';
+        if (bgmBtn.querySelector('.bgm-label')) {
+          bgmBtn.querySelector('.bgm-label').textContent = TRANSLATIONS[currentLanguage].bgmOn;
+        }
       }
     }
   }
