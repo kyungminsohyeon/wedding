@@ -224,11 +224,11 @@ body::before {
    영어 모드 폰트 오버라이드 (Cormorant Garamond — badge-names와 동일)
    ========================================================================== */
 
-/* 영어일 때 본문/UI 전반을 Cormorant Garamond로 */
+/* 영어일 때 본문/UI 전반을 Cormorant Garamond로
 html[lang="en"] body {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size-adjust: 0.5;
-}
+} */
 
 /* 본문 텍스트 */
 html[lang="en"] .greeting-text,
