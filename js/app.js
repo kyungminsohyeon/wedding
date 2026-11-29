@@ -11,7 +11,7 @@ function getConfig() {
 }
 
 function initApp() {
-  initLanguageToggle();
+  initLanguage();
   renderContentFromConfig();
   initTheme();
   initBgm();
@@ -1179,9 +1179,41 @@ function initThankyouMode() {
 }
 
 /**
- * 16. 다국어 (KR / EN) 토글 기능
+ * 16. 다국어 (KR / EN) 처리 기능 (/english 경로 접속 지원)
  */
 let currentLanguage = 'ko';
+
+function initLanguage() {
+  // URL 경로가 /english 이거나 파일명이 english인 경우 영문 모드로 동작
+  const path = window.location.pathname.toLowerCase();
+  if (path.includes('/english') || path.endsWith('english') || path.endsWith('english.html')) {
+    currentLanguage = 'en';
+  } else {
+    currentLanguage = 'ko';
+  }
+
+  document.documentElement.setAttribute('lang', currentLanguage);
+
+  if (currentLanguage === 'en') {
+    applyEnglishStructure();
+  }
+}
+
+function applyEnglishStructure() {
+  const familyTreeBox = document.getElementsByClassName('family-tree');
+  const accountEl = document.getElementById('account');
+  const venueSubEl = document.getElementById("venue-name-sub");
+
+  if (accountEl) {
+    accountEl.style.display = 'none';
+  }
+  if (venueSubEl) {
+    venueSubEl.style.display = 'none';
+  }
+  if (familyTreeBox.length > 0) {
+    familyTreeBox[0].style.display = 'none';
+  }
+}
 
 const TRANSLATIONS = {
   ko: {
@@ -1327,55 +1359,6 @@ const TRANSLATIONS = {
     mapPinLabel: "The White Veil 4F W Hall"
   }
 };
-
-function initLanguageToggle() {
-  const toggleBtn = document.getElementById('langToggleBtn');
-  if (!toggleBtn) return;
-
-  const savedLang = localStorage.getItem('wedding_lang') || 'ko';
-  currentLanguage = savedLang;
-  updateLanguageUI();
-
-  toggleBtn.addEventListener('click', () => {
-    currentLanguage = (currentLanguage === 'ko') ? 'en' : 'ko';
-    localStorage.setItem('wedding_lang', currentLanguage);
-    updateLanguageUI();
-    renderContentFromConfig();
-    updateCountdownTextOnly();
-
-    if (currentLanguage === 'en') {
-      const familyTreeBox = document.getElementsByClassName('family-tree');
-      document.getElementById('account').style.display = 'none';
-      document.getElementById("venue-name-sub").style.display = 'none !important';
-      if (familyTreeBox.length > 0) {
-        familyTreeBox[0].style.display = 'none'; // .family-tree 박스를 숨김
-      } 
-    } else {
-      const familyTreeBox = document.getElementsByClassName('family-tree');
-      document.getElementById('account').style.display = 'block';
-      document.getElementById("venue-name-sub").style.display = 'block !important';
-      if (familyTreeBox.length > 0) {
-        familyTreeBox[0].style.display = 'block'; // .family-tree 박스를 숨김
-      }
-    }
-  });
-}
-
-function updateLanguageUI() {
-  const toggleBtn = document.getElementById('langToggleBtn');
-  if (!toggleBtn) return;
-
-  const options = toggleBtn.querySelectorAll('.lang-option');
-  options.forEach(opt => {
-    if (opt.getAttribute('data-lang') === currentLanguage) {
-      opt.classList.add('active');
-    } else {
-      opt.classList.remove('active');
-    }
-  });
-
-  document.documentElement.setAttribute('lang', currentLanguage);
-}
 
 function applyStaticTranslations() {
   const t = TRANSLATIONS[currentLanguage] || TRANSLATIONS.ko;

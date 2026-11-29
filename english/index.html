@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="olive">
+
+<head>
+  <meta charset="UTF-8">
+  <base href="../">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Kyung-Min & So-Hyeon's Wedding Invitation</title>
+
+  <!-- Open Graph / KakaoTalk Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kyungminsohyeon.github.io/wedding/">
+  <meta property="og:title" content="진경민 & 박소현 결혼합니다">
+  <meta property="og:description" content="2027년 2월 28일 일요일 오전 11시, 더화이트베일. 저희 두 사람의 새로운 시작을 함께 축복해 주세요.">
+  <meta property="og:image" content="https://kyungminsohyeon.github.io/wedding/사진/main.jpeg">
+
+  <!-- Favicon & Touch Icon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+  <meta name="theme-color" content="#FAF8F5">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Gowun+Batang:wght@400;700&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&family=Pinyon+Script&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- 2. 겨울 끝자락 ~ 봄맞이 꽃잎 / 눈꽃 캔버스 -->
+  <canvas id="fallingCanvas"></canvas>
+
+  <!-- 3. 첫 진입 프리미엄 실링 왁스 봉투 인트로 화면 -->
+  <div class="intro-envelope-overlay" id="introEnvelope">
+    <div class="envelope-card">
+      <p class="envelope-sub">Wedding Invitation</p>
+      <h3 class="envelope-title">진경민 & 박소현</h3>
+      <button class="envelope-seal-btn" id="sealOpenBtn" aria-label="청첩장 열기">
+        <span class="seal-icon">🌿</span>
+        <span class="seal-text">OPEN</span>
+      </button>
+      <p class="envelope-hint">실링을 터치하여 청첩장을 열어보세요</p>
+    </div>
+  </div>
+
+  <!-- Main Application Wrapper -->
+  <main class="app-container">
+
+    <!-- Top Floating Navigation (Petal, BGM Control) -->
+    <header class="top-nav" style="gap: 8px;">
+      <!-- 꽃잎/눈꽃 효과 토글 -->
+      <button class="petal-toggle-btn" id="petalToggleBtn" title="꽃잎/눈꽃 효과 켜기/끄기" aria-label="꽃잎 효과 토글">
+        🌸
+      </button>
+
+      <!-- 감미로운 웨딩 BGM 플레이어 토글 -->
+      <button class="bgm-btn playing" id="bgmBtn" aria-label="배경음악 재생/정지">
+        <div class="bgm-disc">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+          </svg>
+        </div>
+        <span class="bgm-label">BGM ON</span>
+      </button>
+    </header>
+
+    <!-- 10. 예식 후 자동 활성화되는 감사장 배너 -->
+    <div class="thankyou-banner" id="thankyouBanner">
+      <h4>소중한 축복에 마음 깊이 감사드립니다</h4>
+      <p>저희 두 사람의 새로운 시작을 함께 축복해 주신 모든 분들의 따뜻한 마음을 평생 잊지 않고 행복하게 잘 살겠습니다.</p>
+    </div>
+
+    <!-- =======================================================================
+         1. HERO COVER SECTION (페이지시스터즈 화보/포스터형 메인 커버)
+         ======================================================================= -->
+    <section class="hero-section" id="hero">
+      <header class="hero-header reveal">
+        <span class="hero-subtitle">Wedding Invitation</span>
+        <!-- <h1 class="hero-title">SAVE THE DATE</h1> -->
+      </header>
+
+      <div class="hero-photo-wrapper is-landscape reveal">
+        <img id="heroCoverImg" src="assets/images/main.jpeg" alt="웨딩 메인 커버 사진" class="hero-photo">
+        <div class="hero-photo-overlay"></div>
+        <div class="hero-badge">
+          <p class="badge-label">Forever & Always</p>
+          <!-- <p class="badge-names">Kyung-Min & So-Hyeon</p> -->
+        </div>
+      </div>
+
+      <footer class="hero-footer reveal">
+        <h2 class="hero-couple-names" id="heroCoupleNames">
+          진경민 <span>&</span> 박소현
+        </h2>
+        <div class="hero-date-venue" id="heroDateVenue" style="display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-size: 14px; letter-spacing: 1px;">2027.02.28 일요일 오전 11시</span>
+          <span style="font-size: 15px; font-weight: 500; color: var(--accent); letter-spacing: 2px;">더화이트베일</span>
+        </div>
+
+        <div class="scroll-indicator" aria-hidden="true">
+          <span>SCROLL</span>
+          <div class="scroll-line"></div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- =======================================================================
+         2. INVITATION & GREETING SECTION (모시는 글)
+         ======================================================================= -->
+    <section class="greeting-section" id="greeting">
+      <div class="reveal">
+        <span class="section-tag">INVITATION</span>
+        <h2 class="section-title">소중한 분들을 초대합니다</h2>
+      </div>
+
+      <blockquote class="greeting-quote reveal">
+        Two are better than one
+      </blockquote>
+
+      <p class="greeting-text reveal" id="greetingMessage">
+        살랑이는 바람이 머무는 계절,
+        서로 다른 길을 걸어오던 저희 두 사람이
+        이제 같은 곳을 바라보며 하나의 길을 걷고자 합니다.
+
+        서로를 아끼고 존중하며
+        기쁠 때나 슬플 때나 언제나 곁을 지키는
+        따뜻한 부부가 되겠습니다.
+
+        저희의 새로운 시작을 함께 축복해 주시면
+        더없는 기쁨으로 간직하겠습니다.
+      </p>
+
+      <!-- 양가 혼주 & 신랑 신부 서명 -->
+      <div class="family-tree reveal">
+        <div class="family-row" id="groomFamily">
+          <!-- JS로 동적 렌더링 -->
+        </div>
+        <div class="family-row" id="brideFamily">
+          <!-- JS로 동적 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 연락하기 모달 트리거 버튼 -->
+      <button class="contact-trigger-btn reveal" id="contactTriggerBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+          </path>
+        </svg>
+        신랑 & 신부에게 연락하기
+      </button>
+    </section>
+
+    <!-- =======================================================================
+         3. CALENDAR & COUNTDOWN SECTION (일시 및 D-Day 카운트다운)
+         ======================================================================= -->
+    <section class="calendar-section" id="calendar">
+      <div class="reveal">
+        <span class="section-tag">CALENDAR</span>
+        <h2 class="section-title">소중한 날, 함께해 주세요</h2>
+      </div>
+
+      <div class="calendar-card reveal">
+        <header class="cal-header" style="margin-bottom: 18px;">
+          <h3 class="cal-year-month" id="calYearMonth">2027.02.28</h3>
+        </header>
+
+        <!-- 달력 테이블 -->
+        <table class="calendar-table" aria-label="결혼식 달력">
+          <thead>
+            <tr>
+              <th>일</th>
+              <th>월</th>
+              <th>화</th>
+              <th>수</th>
+              <th>목</th>
+              <th>금</th>
+              <th>토</th>
+            </tr>
+          </thead>
+          <tbody id="calendarBody">
+            <!-- JS 동적 계산 및 생성 -->
+          </tbody>
+        </table>
+
+        <!-- 실시간 카운트다운 박스 -->
+        <div class="countdown-box">
+          <p class="countdown-title">D-DAY COUNTDOWN</p>
+          <div class="countdown-grid">
+            <div class="countdown-item">
+              <span class="count-num" id="countDays">00</span>
+              <span class="count-label">Days</span>
+            </div>
+            <div class="countdown-item">
+              <span class="count-num" id="countHours">00</span>
+              <span class="count-label">Hours</span>
+            </div>
+            <div class="countdown-item">
+              <span class="count-num" id="countMins">00</span>
+              <span class="count-label">Mins</span>
+            </div>
+            <div class="countdown-item">
+              <span class="count-num" id="countSecs">00</span>
+              <span class="count-label">Secs</span>
+            </div>
+          </div>
+          <p class="countdown-banner" id="countdownBanner">
+            경민 & 소현의 결혼식이 <strong>00일</strong> 남았습니다.
+          </p>
+
+          <!-- 8. 캘린더 일정 등록 액션 바 -->
+          <div class="calendar-action-bar">
+            <a href="#" id="btnGoogleCalendar" target="_blank" rel="noopener noreferrer" class="cal-act-btn">
+              <span>📅 구글 캘린더 등록</span>
+            </a>
+            <button type="button" id="btnIcsCalendar" class="cal-act-btn">
+              <span>🍏 애플/기기 캘린더 (.ics)</span>
+            </button>
+          </div>
+
+          <!-- 9. 2월 28일 서울 서초 날씨 안내 카드 -->
+          <div class="weather-info-box">
+            <div class="weather-icon-wrap">🌤️</div>
+            <div class="weather-content">
+              <h5>예식 당일 날씨 & 안내</h5>
+              <p>2월 말 서초동의 맑고 온화한 초봄 날씨가 예상됩니다. 실내 연회장이 쾌적하게 준비되어 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. GALLERY SECTION (슬라이더 & 그리드 갤러리)
+         ======================================================================= -->
+    <section class="gallery-section" id="gallery">
+      <div class="reveal" style="text-align: center; margin-bottom: 24px;">
+        <span class="section-title">GALLERY</span>
+      </div>
+
+      <!-- 갤러리 슬라이더 / 그리드 뷰 전환 버튼 -->
+      <div class="gallery-mode-toggle reveal">
+        <button class="gallery-mode-btn active" id="btnGallerySlider" type="button">
+          <span>⇄ 슬라이드</span>
+        </button>
+        <button class="gallery-mode-btn" id="btnGalleryGrid" type="button">
+          <span>⊞ 그리드</span>
+        </button>
+      </div>
+
+      <!-- 1. 화보 터치 슬라이더 (기본 노출) -->
+      <div class="gallery-slider-container reveal" id="gallerySliderContainer">
+        <div class="gallery-slides" id="gallerySlides">
+          <!-- JS로 동적 생성 -->
+        </div>
+        <button class="gallery-slider-nav-btn gallery-slider-prev" id="gallerySliderPrev" aria-label="이전 사진">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="gallery-slider-nav-btn gallery-slider-next" id="gallerySliderNext" aria-label="다음 사진">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <div class="gallery-slider-counter" id="gallerySliderCounter">1 / 17</div>
+      </div>
+
+      <!-- 2. 매거진 모자이크 그리드 (토글 시 노출) -->
+      <div class="gallery-grid" id="galleryGrid" style="display: none;">
+        <!-- JS 동적 렌더링 -->
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. LOCATION & DIRECTIONS SECTION (오시는 길 & 네비게이션)
+         ======================================================================= -->
+    <section class="location-section" id="location">
+      <div class="reveal">
+        <span class="section-tag">LOCATION</span>
+        <h2 class="section-title">오시는 길</h2>
+      </div>
+
+      <div class="venue-card reveal">
+        <h3 class="venue-name" id="venueName">
+          더화이트베일<br>
+          <span
+            id="venue-name-sub"
+            style="font-size: 15px; font-weight: 400; letter-spacing: 2.5px; color: var(--text-muted); display: block; margin-top: 4px;">THE
+            WHITE VEIL</span>
+        </h3>
+        <p class="venue-hall" id="venueHall"
+          style="font-size: 15px; font-weight: 500; color: var(--accent); margin-top: 6px;">4층 W홀</p>
+
+        <div class="venue-address-wrapper">
+          <p class="venue-address" id="venueAddress">서울특별시 서초구 서초중앙로 14</p>
+          <p class="venue-address-detail" id="venueAddressDetail">(서초동 1445-14)</p>
+          <button class="copy-address-btn" id="copyAddressBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            주소 복사
+          </button>
+        </div>
+
+        <!-- 지도 비주얼 목업 & 핀 -->
+        <div class="map-embed-container">
+          <div class="map-embed-overlay">
+            <div class="map-pin">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <p style="font-weight: 600; font-size: 14px; color: var(--text-main);">더화이트베일 4층 W홀</p>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">아래 버튼을 눌러 원하시는 지도로 바로 길안내를 받으세요.</p>
+          </div>
+        </div>
+
+        <!-- 원클릭 네비게이션 앱 바로가기 버튼 3종 -->
+        <div class="navi-buttons">
+          <a href="#" id="linkKakao" target="_blank" rel="noopener noreferrer" class="navi-btn navi-btn-kakao">
+            <span>🟡 카카오맵</span>
+          </a>
+          <a href="#" id="linkNaver" target="_blank" rel="noopener noreferrer" class="navi-btn navi-btn-naver">
+            <span>🟢 네이버 지도</span>
+          </a>
+          <a href="#" id="linkTmap" class="navi-btn navi-btn-tmap">
+            <span>🔵 티맵</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 대중교통 및 주차 안내 카드 (슬림 1줄 디자인) -->
+      <div class="transport-guide reveal">
+        <div class="transport-item-slim">
+          <span class="transport-tag">지하철</span>
+          <span class="transport-text"><strong>3호선 남부터미널역 4번 출구</strong> (도보 2분)</span>
+        </div>
+        <div class="transport-item-slim">
+          <span class="transport-tag">버스</span>
+          <span class="transport-text"><strong>남부터미널 / 서초동예술의전당</strong> 하차</span>
+        </div>
+        <div class="transport-item-slim">
+          <span class="transport-tag">주차</span>
+          <span class="transport-text"><strong>맞은편 전용 주차타워</strong> (하객 2시간 무료 주차)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. RSVP SECTION (참석 여부 전달 - 구글 폼 웹뷰 연동)
+         ======================================================================= -->
+    <section class="rsvp-section" id="rsvp">
+      <div class="reveal">
+        <span class="section-tag">RSVP</span>
+        <h2 class="section-title">참석 여부 전달하기</h2>
+      </div>
+
+      <div class="rsvp-card reveal" style="padding: 24px 16px 20px;">
+        <p class="rsvp-desc" style="margin-bottom: 20px;">
+          원활한 연회 및 예식 준비를 위해<br>
+          참석 여부를 미리 알려주시면 감사하겠습니다.
+        </p>
+
+        <!-- 구글 폼 웹뷰 임베드 -->
+        <div class="google-form-wrapper"
+          style="width: 100%; border-radius: var(--radius-md); overflow: hidden; background: #fff; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
+          <iframe
+            src="https://docs.google.com/forms/d/1gkoix-sYNahkL5h-VgjDD9INf8h60voor0fOLe7PQXU/viewform?embedded=true"
+            width="100%" height="620" frameborder="0" marginheight="0" marginwidth="0"
+            style="display: block; border: none; width: 100%;">
+            설문지 로드 중…
+          </iframe>
+        </div>
+
+        <div style="text-align: center; margin-top: 14px;">
+          <a href="https://docs.google.com/forms/d/1gkoix-sYNahkL5h-VgjDD9INf8h60voor0fOLe7PQXU/viewform"
+            target="_blank" rel="noopener noreferrer"
+            style="font-size: 12px; color: var(--accent); text-decoration: underline; letter-spacing: 0.5px;">
+            화면이 잘 보이지 않으시면 새 창으로 열기 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. ACCOUNTS & CONGRATULATIONS (마음 전하실 곳 / 계좌번호)
+         ======================================================================= -->
+    <section class="account-section" id="account">
+      <div class="reveal">
+        <span class="section-tag">ACCOUNT</span>
+        <h2 class="section-title">마음 전하실 곳</h2>
+      </div>
+
+      <p class="account-desc reveal">
+        참석이 어려우신 분들을 위해<br>
+        축하의 마음을 전할 수 있는 계좌번호를 안내해 드립니다.
+      </p>
+
+      <div class="accordion-group reveal">
+        <!-- 신랑측 계좌 아코디언 -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span class="accordion-title">신랑측 계좌번호 확인하기</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="accordion-body">
+            <div class="account-card-list" id="groomAccountList">
+              <!-- JS 동적 생성 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 신부측 계좌 아코디언 -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span class="accordion-title">신부측 계좌번호 확인하기</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="accordion-body">
+            <div class="account-card-list" id="brideAccountList">
+              <!-- JS 동적 생성 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         8. GUESTBOOK SECTION (축하 방명록)
+         ======================================================================= -->
+    <!-- <section class="guestbook-section" id="guestbook">
+      <div class="reveal">
+        <span class="section-tag">GUESTBOOK</span>
+        <h2 class="section-title">축하의 한마디</h2>
+      </div>
+
+      <div class="guestbook-form-card reveal">
+        <form id="guestbookForm">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <input type="text" id="guestName" class="form-input" placeholder="작성자 성함" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 14px;">
+            <textarea id="guestContent" class="form-textarea" placeholder="따뜻한 축하의 메시지를 남겨주세요." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn" style="padding: 12px;">방명록 등록하기</button>
+        </form>
+      </div> -->
+
+    <!-- 방명록 리스트 -->
+    <!-- <div class="guestbook-list reveal" id="guestbookList"> -->
+    <!-- JS 동적 렌더링 -->
+    <!-- </div>
+    </section> -->
+
+    <!-- =======================================================================
+         9. SHARE & FOOTER SECTION
+         ======================================================================= -->
+    <section class="share-section" id="share">
+      <div class="reveal">
+        <span class="section-tag">SHARE</span>
+        <h3 style="font-size: 16px; font-weight: 500; color: var(--text-main);">모바일 청첩장 공유하기</h3>
+      </div>
+
+      <div class="share-buttons reveal">
+        <button class="share-btn" id="shareKakaoBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 3C6.48 3 2 6.58 2 11c0 2.87 1.86 5.39 4.67 6.72l-.96 3.56a.5.5 0 0 0 .73.54l4.24-2.82c.43.04.87.06 1.32.06 5.52 0 10-3.58 10-8s-4.48-8-10-8z" />
+          </svg>
+          공유하기
+        </button>
+        <button class="share-btn" id="copyLinkBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          링크 복사
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-quote">Thank you</p>
+      <p class="footer-copy">© 2027 KYUNGMIN & SOHYEON. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+  </main>
+
+  <!-- =======================================================================
+       LIGHTBOX MODAL (사진 전체화면 슬라이더)
+       ======================================================================= -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="사진 확대 보기">
+    <button class="lightbox-close" id="lightboxClose" aria-label="닫기">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="이전 사진">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button class="lightbox-next" id="lightboxNext" aria-label="다음 사진">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="확대된 사진">
+      <div class="lightbox-counter" id="lightboxCounter">1 / 6</div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       CONTACT MODAL (연락하기 바텀 시트)
+       ======================================================================= -->
+  <div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-label="연락하기">
+    <div class="modal-sheet">
+      <div class="modal-sheet-header">
+        <h3 class="modal-sheet-title">축하 연락하기</h3>
+        <button class="modal-close-btn" id="contactCloseBtn" aria-label="닫기">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="contact-card-list" id="contactCardList">
+        <!-- JS 동적 렌더링 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

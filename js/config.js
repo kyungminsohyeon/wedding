@@ -48,7 +48,7 @@ const WEDDING_CONFIG = {
     },
     account: {
       bank: "신한은행",
-      number: "110525153357",
+      number: "110-525-153357",
       holder: "박소현"
     },
     parentAccounts: [
