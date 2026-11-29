@@ -1480,7 +1480,7 @@ section {
    7. ACCOUNTS & CONGRATULATIONS
    ========================================================================== */
 .account-section {
-  background-color: var(--bg-primary);
+  background-color: var(--bg-secondary);
 }
 
 .account-desc {
@@ -1600,7 +1600,7 @@ section {
    8. RSVP (참석 의사 전달)
    ========================================================================== */
 .rsvp-section {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-primary);
 }
 
 .rsvp-card {
@@ -1774,7 +1774,7 @@ section {
    10. SHARE & FOOTER
    ========================================================================== */
 .share-section {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-primary);
   text-align: center;
   padding: 50px 24px 60px;
 }
@@ -1807,9 +1807,9 @@ section {
 }
 
 .footer {
+  background-color: var(--bg-secondary);
   text-align: center;
   padding: 40px 24px 60px;
-  background-color: var(--bg-primary);
   border-top: 1px solid var(--border-light);
 }
 

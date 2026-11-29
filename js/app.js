@@ -221,9 +221,9 @@ function renderAccounts(cfg) {
           <span class="account-details">${cfg.groom.account.bank} ${cfg.groom.account.number}</span>
         </div>
         <div style="display: flex; gap: 6px; align-items: center;">
-          <a href="https://qr.kakaopay.com" target="_blank" rel="noopener noreferrer" class="kakaopay-btn" title="${isEn ? 'KakaoPay' : '카카오페이 송금'}">
-            <span>Pay</span>
-          </a>
+          <!-- <a href="https://qr.kakaopay.com" target="_blank" rel="noopener noreferrer" class="kakaopay-btn" title="${isEn ? 'KakaoPay' : '카카오페이 송금'}">
+             <span>Pay</span>
+           </a> --!>
           <button class="copy-btn" onclick="copyToClipboard('${cfg.groom.account.bank} ${cfg.groom.account.number}', '${groomCopyMsg.replace(/'/g, "\\'")}')">
             ${copyLabel}
           </button>
@@ -260,9 +260,9 @@ function renderAccounts(cfg) {
           <span class="account-details">${cfg.bride.account.bank} ${cfg.bride.account.number}</span>
         </div>
         <div style="display: flex; gap: 6px; align-items: center;">
-          <a href="https://qr.kakaopay.com" target="_blank" rel="noopener noreferrer" class="kakaopay-btn" title="${isEn ? 'KakaoPay' : '카카오페이 송금'}">
-            <span>Pay</span>
-          </a>
+          <!-- <a href="https://qr.kakaopay.com" target="_blank" rel="noopener noreferrer" class="kakaopay-btn" title="${isEn ? 'KakaoPay' : '카카오페이 송금'}">
+             <span>Pay</span>
+           </a> --!>
           <button class="copy-btn" onclick="copyToClipboard('${cfg.bride.account.bank} ${cfg.bride.account.number}', '${brideCopyMsg.replace(/'/g, "\\'")}')">
             ${copyLabel}
           </button>
@@ -296,9 +296,17 @@ function initBgm() {
   const bgmBtn = document.getElementById('bgmBtn');
   if (!bgmBtn) return;
 
+  // 배경 음악 파일 경로 설정
+  const bgmSrc = 'assets/bgm.mp3'; // 실제 오디오 파일 경로로 변경
+
+  // 배경 음악 재생
+  if (window.weddingAudio) {
+    window.weddingAudio.playBackgroundMusic(bgmSrc);
+  }
+
   bgmBtn.addEventListener('click', () => {
     if (window.weddingAudio) {
-      const playing = window.weddingAudio.toggle();
+      const playing = window.weddingAudio.toggle(bgmSrc);
       if (playing) {
         bgmBtn.classList.add('playing');
         bgmBtn.querySelector('.bgm-label').textContent = TRANSLATIONS[currentLanguage].bgmOn;
@@ -1276,8 +1284,8 @@ const TRANSLATIONS = {
     gallerySlideBtn: "⇄ Slides",
     galleryGridBtn: "⊞ Grid",
     // 오시는 길
-    locationTag: "LOCATION",
-    locationTitle: "Getting Here",
+    locationTag: "Getting Here",
+    locationTitle: "LOCATION",
     copyAddressBtn: "Copy Address",
     mapGuide: "Tap a button below to open directions in your map app.",
     tSubwayTag: "Subway",
@@ -1334,6 +1342,20 @@ function initLanguageToggle() {
     updateLanguageUI();
     renderContentFromConfig();
     updateCountdownTextOnly();
+
+    if (currentLanguage === 'en') {
+      const familyTreeBox = document.getElementsByClassName('family-tree');
+      document.getElementById('account').style.display = 'none';
+      if (familyTreeBox.length > 0) {
+        familyTreeBox[0].style.display = 'none'; // .family-tree 박스를 숨김
+      } 
+    } else {
+      const familyTreeBox = document.getElementsByClassName('family-tree');
+      document.getElementById('account').style.display = 'block';
+      if (familyTreeBox.length > 0) {
+        familyTreeBox[0].style.display = 'block'; // .family-tree 박스를 숨김
+      }
+    }
   });
 }
 
@@ -1568,16 +1590,3 @@ function updateCountdownTextOnly() {
     }
   }
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-  // 영어 모드인지 확인하는 조건 (예: 특정 언어 설정 값 확인)
-  const isEnglishMode = document.documentElement.lang === 'en'; // HTML lang 속성 확인
-
-  if (isEnglishMode) {
-    const familyTreeBox = document.querySelector('.family-tree');
-    if (familyTreeBox) {
-      familyTreeBox.style.display = 'none'; // .family-tree 박스를 숨김
-    }
-  }
-});
-

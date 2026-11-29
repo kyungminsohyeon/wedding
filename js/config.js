@@ -121,10 +121,7 @@ standing by each other's side through life's joys and sorrows.
 
 It would mean the world to us 
 if you would join us in celebrating and blessing 
-the beginning of our new journey together. 
-
-We would cherish your presence as one of our greatest joys.
-    `
+the beginning of our new journey together.`
   },
 
   // 5. 갤러리 사진 목록
