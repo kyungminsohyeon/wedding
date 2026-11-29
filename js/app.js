@@ -1269,8 +1269,8 @@ const TRANSLATIONS = {
     invitationTitle: "",
     contactBtn: "Contact Groom & Bride",
     // 캘린더
-    calendarTag: "Save Our Special Day",
-    calendarTitle: "CALENDAR",
+    calendarTag: "", // "CALENDAR",
+    calendarTitle: "SAVE OUR SPECIAL DATE",
     days: "Days",
     hours: "Hours",
     mins: "Mins",
@@ -1284,7 +1284,7 @@ const TRANSLATIONS = {
     gallerySlideBtn: "⇄ Slides",
     galleryGridBtn: "⊞ Grid",
     // 오시는 길
-    locationTag: "Getting Here",
+    locationTag: "", // "Getting Here",
     locationTitle: "LOCATION",
     copyAddressBtn: "Copy Address",
     mapGuide: "Tap a button below to open directions in your map app.",
@@ -1346,12 +1346,14 @@ function initLanguageToggle() {
     if (currentLanguage === 'en') {
       const familyTreeBox = document.getElementsByClassName('family-tree');
       document.getElementById('account').style.display = 'none';
+      document.getElementById("venue-name-sub").style.display = 'none !important';
       if (familyTreeBox.length > 0) {
         familyTreeBox[0].style.display = 'none'; // .family-tree 박스를 숨김
       } 
     } else {
       const familyTreeBox = document.getElementsByClassName('family-tree');
       document.getElementById('account').style.display = 'block';
+      document.getElementById("venue-name-sub").style.display = 'block !important';
       if (familyTreeBox.length > 0) {
         familyTreeBox[0].style.display = 'block'; // .family-tree 박스를 숨김
       }
