@@ -250,8 +250,8 @@ We would cherish your presence as one of our greatest joys.
     }
   ],
 
-  coverImage: "assets/images/opt_HO_01403.jpg",
-  coverImageFull: "assets/images/HO_01403.jpg"
+  coverImage: "사진/main.jpeg",
+  coverImageFull: "사진/main.jpeg"
 };
 
 if (typeof window !== 'undefined') {

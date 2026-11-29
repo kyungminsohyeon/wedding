@@ -248,8 +248,8 @@ as we begin this lifelong journey together.`
     }
   ],
 
-  coverImage: "assets/images/main.jpeg",
-  coverImageFull: "assets/images/main.jpeg"
+  coverImage: "사진/main.jpeg",
+  coverImageFull: "사진/main.jpeg"
 };
 
 export default WEDDING_CONFIG;
