@@ -63,7 +63,9 @@
 }
 
 /* Reset & Base */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -230,11 +232,9 @@ html[lang="en"] body {
 
 /* 본문 텍스트 */
 html[lang="en"] .greeting-text,
-html[lang="en"] .greeting-quote,
 html[lang="en"] .section-title,
 html[lang="en"] .hero-couple-names,
 html[lang="en"] .hero-date-venue,
-html[lang="en"] .hero-subtitle,
 html[lang="en"] .family-parents,
 html[lang="en"] .family-relation,
 html[lang="en"] .family-child,
@@ -280,7 +280,7 @@ html[lang="en"] .envelope-title {
 
 /* 영어 본문 폰트 크기 소폭 확대 (Cormorant Garamond는 기본적으로 작게 보임) */
 html[lang="en"] .greeting-text {
-  font-size: 17px;
+  font-size: 14px;
   line-height: 2;
   letter-spacing: 0.3px;
 }
@@ -520,7 +520,7 @@ html[lang="en"] .copy-address-btn {
 }
 
 
-.top-nav > * {
+.top-nav>* {
   pointer-events: auto;
 }
 
@@ -532,7 +532,7 @@ html[lang="en"] .copy-address-btn {
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 30px;
   padding: 4px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 }
 
 .theme-btn {
@@ -573,7 +573,7 @@ html[lang="en"] .copy-address-btn {
   font-family: var(--font-sans);
   color: var(--text-main);
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -609,8 +609,13 @@ html[lang="en"] .copy-address-btn {
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ==========================================================================
@@ -761,10 +766,25 @@ html[lang="en"] .copy-address-btn {
 }
 
 @keyframes scrollDown {
-  0% { transform: scaleY(0); transform-origin: top; }
-  50% { transform: scaleY(1); transform-origin: top; }
-  50.1% { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+
+  50.1% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
 }
 
 /* ==========================================================================
@@ -968,7 +988,8 @@ section {
 }
 
 .calendar-table th:first-child {
-  color: #D96A6A; /* 일요일 */
+  color: #D96A6A;
+  /* 일요일 */
 }
 
 .calendar-table td {
@@ -1166,11 +1187,18 @@ section {
   z-index: 5;
   transition: all 0.2s ease;
 }
+
 .gallery-slider-nav-btn:active {
   transform: translateY(-50%) scale(0.9);
 }
-.gallery-slider-prev { left: 12px; }
-.gallery-slider-next { right: 12px; }
+
+.gallery-slider-prev {
+  left: 12px;
+}
+
+.gallery-slider-next {
+  right: 12px;
+}
 
 .gallery-slider-counter {
   position: absolute;
@@ -1439,6 +1467,7 @@ section {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .transport-text strong {
   color: var(--text-main);
 }
@@ -1635,7 +1664,9 @@ section {
   font-weight: 600;
 }
 
-.form-input, .form-select, .form-textarea {
+.form-input,
+.form-select,
+.form-textarea {
   width: 100%;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
@@ -1648,7 +1679,9 @@ section {
   transition: border-color 0.2s ease;
 }
 
-.form-input:focus, .form-select:focus, .form-textarea:focus {
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
   border-color: var(--accent);
 }
 
@@ -1829,7 +1862,7 @@ section {
   max-height: 85vh;
   object-fit: contain;
   border-radius: 4px;
-  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
   transition: transform 0.3s ease;
 }
 
@@ -1850,7 +1883,8 @@ section {
   z-index: 10;
 }
 
-.lightbox-prev, .lightbox-next {
+.lightbox-prev,
+.lightbox-next {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -1867,8 +1901,13 @@ section {
   z-index: 10;
 }
 
-.lightbox-prev { left: 14px; }
-.lightbox-next { right: 14px; }
+.lightbox-prev {
+  left: 14px;
+}
+
+.lightbox-next {
+  right: 14px;
+}
 
 .lightbox-counter {
   position: absolute;
@@ -2006,7 +2045,7 @@ section {
   font-size: 13px;
   font-family: var(--font-sans);
   letter-spacing: 0.5px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
   z-index: 2000;
   opacity: 0;
   pointer-events: none;
