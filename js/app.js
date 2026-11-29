@@ -850,18 +850,41 @@ function initShare() {
   }
 
   if (shareBtn) {
-    shareBtn.addEventListener('click', () => {
+    shareBtn.addEventListener('click', async (e) => {
+      if (e) e.preventDefault();
       const cfg = getConfig();
       if (!cfg) return;
+
+      const isEn = (currentLanguage === 'en');
+      const shareData = {
+        title: isEn
+          ? `${cfg.groom.englishName} & ${cfg.bride.englishName}'s Wedding Invitation`
+          : `${cfg.groom.name} & ${cfg.bride.name}의 모바일 청첩장`,
+        text: isEn
+          ? `Please join us in celebrating our wedding.`
+          : `저희 두 사람의 새로운 시작을 함께 축복해 주세요.`,
+        url: window.location.href
+      };
+
+      // 안드로이드 / iOS / 웹 환경 Web Share 호환 처리
       if (navigator.share) {
-        navigator.share({
-          title: `${cfg.groom.name} & ${cfg.bride.name}의 모바일 청첩장`,
-          text: `저희 두 사람의 새로운 시작을 함께 축복해 주세요.`,
-          url: window.location.href
-        }).catch(() => { });
-      } else {
-        copyToClipboard(window.location.href, '청첩장 링크가 복사되었습니다. 카카오톡이나 메시지로 공유해 보세요!');
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          // 사용자가 공유창을 취소(AbortError)한 경우는 복사 토스트를 띄우지 않고 자연스럽게 닫힘
+          if (err.name === 'AbortError') {
+            return;
+          }
+          // 브라우저 권한이나 데이터 형식 이슈로 실패한 경우에만 아래 폴백으로 진행
+        }
       }
+
+      // Web Share를 지원하지 않거나 실패한 경우 (주로 PC 브라우저)
+      const copyMsg = isEn
+        ? 'Invitation link copied.'
+        : '청첩장 링크가 복사되었습니다.';
+      copyToClipboard(window.location.href, copyMsg);
     });
   }
 }
@@ -964,9 +987,6 @@ function escapeHtml(string) {
   return String(string).replace(/[&<>"'\/]/g, s => entityMap[s]);
 }
 
-/**
- * 12. 프리미엄 실링 왁스 봉투 인트로 (살롱드레터 3번 변형)
- */
 /**
  * 12. 프리미엄 실링 왁스 봉투 인트로 (무조건 개봉 후 입장)
  */
