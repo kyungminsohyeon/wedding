@@ -103,6 +103,14 @@ function renderContentFromConfig() {
     }
   }
 
+  // Contact Name
+  const contactName = document.getElementsByClassName('contact-name');
+  if (contactName) {
+    contactName[0].innerHTML = isEn ? (cfg.groom.englishName || cfg.groom.name) : cfg.groom.name;
+    contactName[1].innerHTML = isEn ? (cfg.bride.englishName || cfg.bride.name) : cfg.bride.name;
+  }
+
+
   // Greeting Message
   const greetingMsg = document.getElementById('greetingMessage');
   if (greetingMsg) {
@@ -1246,11 +1254,11 @@ const TRANSLATIONS = {
     scroll: "SCROLL",
     // 모시는 글
     invitationTag: "",
-    invitationTitle: "INVITATION",
+    invitationTitle: "",
     contactBtn: "Contact Groom & Bride",
     // 캘린더
-    calendarTag: "CALENDAR",
-    calendarTitle: "Save Our Special Day",
+    calendarTag: "Save Our Special Day",
+    calendarTitle: "CALENDAR",
     days: "Days",
     hours: "Hours",
     mins: "Mins",
@@ -1560,7 +1568,7 @@ function updateCountdownTextOnly() {
 document.addEventListener('DOMContentLoaded', () => {
   // 영어 모드인지 확인하는 조건 (예: 특정 언어 설정 값 확인)
   const isEnglishMode = document.documentElement.lang === 'en'; // HTML lang 속성 확인
-  
+
   if (isEnglishMode) {
     const familyTreeBox = document.querySelector('.family-tree');
     if (familyTreeBox) {
