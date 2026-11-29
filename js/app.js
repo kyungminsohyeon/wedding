@@ -298,19 +298,10 @@ function initBgm() {
 
   const bgmSrc = 'assets/bgm.mp3';
 
-  // 음원 버퍼를 미리 로드하여 첫 재생 지연 방지 (오디오 컨텍스트는 사용자 제스처 시 활성화)
-  if (window.weddingAudio) {
-    window.weddingAudio.loadAudioBuffer(bgmSrc);
-  }
-
-  // 첫 화면 클릭/터치 시 브라우저 정책에 의해 대기 중인 오디오를 부드럽게 시작
+  // 사용자가 화면 어디든 처음 터치/클릭했을 때 오디오가 아직 재생 전이면 자동 시작
   const startAudioOnFirstGesture = () => {
     if (window.weddingAudio && !window.weddingAudio.isPlaying) {
-      const playing = window.weddingAudio.play(bgmSrc);
-      bgmBtn.classList.add('playing');
-      if (bgmBtn.querySelector('.bgm-label')) {
-        bgmBtn.querySelector('.bgm-label').textContent = TRANSLATIONS[currentLanguage].bgmOn;
-      }
+      window.weddingAudio.play(bgmSrc);
     }
     window.removeEventListener('click', startAudioOnFirstGesture);
     window.removeEventListener('touchend', startAudioOnFirstGesture);
@@ -322,14 +313,7 @@ function initBgm() {
   bgmBtn.addEventListener('click', (e) => {
     e.stopPropagation(); // 첫 제스처 리스너와 충돌 방지
     if (window.weddingAudio) {
-      const playing = window.weddingAudio.toggle(bgmSrc);
-      if (playing) {
-        bgmBtn.classList.add('playing');
-        bgmBtn.querySelector('.bgm-label').textContent = TRANSLATIONS[currentLanguage].bgmOn;
-      } else {
-        bgmBtn.classList.remove('playing');
-        bgmBtn.querySelector('.bgm-label').textContent = TRANSLATIONS[currentLanguage].bgmOff;
-      }
+      window.weddingAudio.toggle(bgmSrc);
     }
   });
 }
@@ -983,20 +967,13 @@ function escapeHtml(string) {
 /**
  * 12. 프리미엄 실링 왁스 봉투 인트로 (살롱드레터 3번 변형)
  */
+/**
+ * 12. 프리미엄 실링 왁스 봉투 인트로 (무조건 개봉 후 입장)
+ */
 function initIntroEnvelope() {
   const overlay = document.getElementById('introEnvelope');
   const openBtn = document.getElementById('sealOpenBtn');
   if (!overlay) return;
-  if (openBtn) {
-    console.log('openBtn found, adding event listeners');
-    openBtn.addEventListener('click', handleOpenEnvelope);
-    openBtn.addEventListener('touchend', handleOpenEnvelope);
-  }
-  const hasOpened = sessionStorage.getItem('wedding_intro_opened');
-  if (hasOpened === 'true') {
-    overlay.classList.add('opened');
-    return;
-  }
 
   function handleOpenEnvelope(e) {
     if (e) {
@@ -1006,18 +983,10 @@ function initIntroEnvelope() {
     if (overlay.classList.contains('opened')) return;
 
     overlay.classList.add('opened');
-    sessionStorage.setItem('wedding_intro_opened', 'true');
 
     // 봉투 열릴 때 BGM 부드럽게 자동 시작 시도
     if (window.weddingAudio && !window.weddingAudio.isPlaying) {
-      const bgmBtn = document.getElementById('bgmBtn');
       window.weddingAudio.play('assets/bgm.mp3');
-      if (bgmBtn) {
-        bgmBtn.classList.add('playing');
-        if (bgmBtn.querySelector('.bgm-label')) {
-          bgmBtn.querySelector('.bgm-label').textContent = TRANSLATIONS[currentLanguage].bgmOn;
-        }
-      }
     }
   }
 

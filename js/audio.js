@@ -1,59 +1,94 @@
+/**
+ * Wedding BGM Engine
+ * HTML5 Audio 기반으로 모바일 및 데스크톱 브라우저에서 가장 안정적이고 즉각적인 배경음악 재생을 지원합니다.
+ */
 class WeddingAudioPlayer {
   constructor() {
-    this.audioCtx = null;
+    this.audio = null;
     this.isPlaying = false;
-    this.gainNode = null;
-    this.audioBuffer = null;
-    this.bgmSource = null;
     this.bgmSrc = 'assets/bgm.mp3';
-    this.isLoading = false;
+    this._initAudioElement();
   }
 
-  initAudio() {
-    if (!this.audioCtx) {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      this.audioCtx = new AudioContext();
-      this.gainNode = this.audioCtx.createGain();
-      this.gainNode.gain.setValueAtTime(0.3, this.audioCtx.currentTime);
-      this.gainNode.connect(this.audioCtx.destination);
-    }
-    if (this.audioCtx.state === 'suspended') {
-      return this.audioCtx.resume();
-    }
-    return Promise.resolve();
-  }
+  _initAudioElement() {
+    if (!this.audio) {
+      this.audio = new Audio();
+      this.audio.src = this.bgmSrc;
+      this.audio.loop = true;
+      this.audio.preload = 'auto';
+      this.audio.volume = 0.5;
 
-  loadAudioBuffer(src) {
-    if (src) this.bgmSrc = src;
-    if (this.audioBuffer) return Promise.resolve(this.audioBuffer);
-    if (this.isLoading) return Promise.resolve(null);
-
-    this.isLoading = true;
-    return fetch(this.bgmSrc)
-      .then(response => response.arrayBuffer())
-      .then(data => {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!this.audioCtx) {
-          this.audioCtx = new AudioContext();
-          this.gainNode = this.audioCtx.createGain();
-          this.gainNode.gain.setValueAtTime(0.3, this.audioCtx.currentTime);
-          this.gainNode.connect(this.audioCtx.destination);
-        }
-        return this.audioCtx.decodeAudioData(data);
-      })
-      .then(buffer => {
-        this.audioBuffer = buffer;
-        this.isLoading = false;
-        return buffer;
-      })
-      .catch(err => {
-        this.isLoading = false;
-        console.error('Error loading background music:', err);
+      this.audio.addEventListener('play', () => {
+        this.isPlaying = true;
+        this._updateUiState(true);
       });
+
+      this.audio.addEventListener('pause', () => {
+        this.isPlaying = false;
+        this._updateUiState(false);
+      });
+
+      this.audio.addEventListener('ended', () => {
+        this.isPlaying = false;
+        this._updateUiState(false);
+      });
+    }
+  }
+
+  _updateUiState(playing) {
+    const bgmBtn = document.getElementById('bgmBtn');
+    if (!bgmBtn) return;
+    const currentLang = document.documentElement.getAttribute('lang') || 'ko';
+    const labelText = (typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS[currentLang])
+      ? (playing ? TRANSLATIONS[currentLang].bgmOn : TRANSLATIONS[currentLang].bgmOff)
+      : (playing ? 'BGM ON' : 'BGM');
+
+    if (playing) {
+      bgmBtn.classList.add('playing');
+    } else {
+      bgmBtn.classList.remove('playing');
+    }
+    const labelEl = bgmBtn.querySelector('.bgm-label');
+    if (labelEl) labelEl.textContent = labelText;
+  }
+
+  play(src) {
+    if (src && this.audio && this.audio.src !== src) {
+      this.bgmSrc = src;
+      this.audio.src = src;
+    }
+    this._initAudioElement();
+
+    const promise = this.audio.play();
+    if (promise !== undefined) {
+      return promise
+        .then(() => {
+          this.isPlaying = true;
+          this._updateUiState(true);
+          return true;
+        })
+        .catch(err => {
+          console.warn('Audio play prevented or waiting for interaction:', err);
+          this.isPlaying = false;
+          this._updateUiState(false);
+          return false;
+        });
+    }
+    this.isPlaying = true;
+    this._updateUiState(true);
+    return Promise.resolve(true);
+  }
+
+  stop() {
+    if (this.audio) {
+      this.audio.pause();
+      this.isPlaying = false;
+      this._updateUiState(false);
+    }
   }
 
   toggle(src) {
-    if (this.isPlaying) {
+    if (this.audio && !this.audio.paused) {
       this.stop();
       return false;
     } else {
@@ -62,56 +97,9 @@ class WeddingAudioPlayer {
     }
   }
 
-  play(src) {
-    if (src) this.bgmSrc = src;
-    this.isPlaying = true;
-
-    this.initAudio().then(() => {
-      if (this.audioBuffer) {
-        this._startSource();
-      } else {
-        this.loadAudioBuffer(this.bgmSrc).then(buffer => {
-          if (this.isPlaying && buffer) {
-            this._startSource();
-          }
-        });
-      }
-    });
-  }
-
-  _startSource() {
-    if (!this.audioBuffer || !this.audioCtx || !this.isPlaying) return;
-    if (this.bgmSource) {
-      try { this.bgmSource.stop(); } catch (e) {}
-    }
-    this.bgmSource = this.audioCtx.createBufferSource();
-    this.bgmSource.buffer = this.audioBuffer;
-    this.bgmSource.loop = true;
-    this.bgmSource.connect(this.gainNode);
-    this.bgmSource.start(0);
-  }
-
-  stop() {
-    this.isPlaying = false;
-    if (this.bgmSource) {
-      try {
-        this.bgmSource.stop();
-      } catch (e) {}
-      this.bgmSource = null;
-    }
-  }
-
   setVolume(volume) {
-    if (this.gainNode && this.audioCtx) {
-      this.gainNode.gain.setValueAtTime(volume, this.audioCtx.currentTime);
-    }
-  }
-
-  destroy() {
-    this.stop();
-    if (this.audioCtx) {
-      this.audioCtx.close();
-      this.audioCtx = null;
+    if (this.audio) {
+      this.audio.volume = Math.max(0, Math.min(1, volume));
     }
   }
 }
