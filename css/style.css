@@ -230,8 +230,8 @@ html[lang="en"] body {
   font-size-adjust: 0.5;
 } */
 
-/* 본문 텍스트
-html[lang="en"] .greeting-text,
+/* 본문 텍스트 */
+/* html[lang="en"] .greeting-text,
 html[lang="en"] .section-title,
 html[lang="en"] .hero-couple-names,
 html[lang="en"] .hero-date-venue,
@@ -258,10 +258,10 @@ html[lang="en"] .thankyou-banner p,
 html[lang="en"] .footer-quote,
 html[lang="en"] .footer-copy {
   font-family: 'Cormorant Garamond', Georgia, serif;
-}
+} */
 
 /* 버튼 / UI 라벨도 Cormorant로 */
-html[lang="en"] .section-tag,
+/* html[lang="en"] .section-tag,
 html[lang="en"] .contact-trigger-btn,
 html[lang="en"] .cal-act-btn span,
 html[lang="en"] .share-btn,
@@ -276,10 +276,10 @@ html[lang="en"] .bgm-label,
 html[lang="en"] .envelope-hint,
 html[lang="en"] .envelope-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
-}
+} */
 
 /* 영어 본문 폰트 크기 소폭 확대 (Cormorant Garamond는 기본적으로 작게 보임) */
-html[lang="en"] .greeting-text {
+/* html[lang="en"] .greeting-text {
   font-size: 14px;
   line-height: 2;
   letter-spacing: 0.3px;
@@ -303,9 +303,7 @@ html[lang="en"] .copy-btn,
 html[lang="en"] .copy-address-btn {
   font-size: 15px;
   letter-spacing: 0.5px;
-}
-
-*/
+} */
 
 /* 언어 변경 (KR | EN) 토글 버튼 */
 .lang-toggle-btn {
