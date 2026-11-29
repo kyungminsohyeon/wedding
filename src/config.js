@@ -19,7 +19,7 @@ const WEDDING_CONFIG = {
     },
     account: {
       bank: "새마을금고",
-      number: "9003313544218",
+      number: "9003-3135-4421-8",
       holder: "진경민"
     },
     parentAccounts: [

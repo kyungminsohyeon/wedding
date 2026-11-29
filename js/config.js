@@ -19,7 +19,7 @@ const WEDDING_CONFIG = {
     },
     account: {
       bank: "새마을금고",
-      number: "9003313544218",
+      number: "9003-3135-4421-8",
       holder: "진경민"
     },
     parentAccounts: [
@@ -147,7 +147,7 @@ the beginning of our new journey together.`
       alt: "웨딩 화보 3",
       aspect: "portrait"
     },
-        {
+    {
       full: "assets/images/FullSizeRender.jpeg",
       opt: "assets/images/opt_FullSizeRender.jpeg",
       thumb: "assets/images/opt_FullSizeRender.jpeg",
