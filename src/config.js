@@ -110,7 +110,19 @@ const WEDDING_CONFIG = {
 따뜻한 부부가 되겠습니다.
 
 저희의 새로운 시작을 함께 축복해 주시면
-더없는 기쁨으로 간직하겠습니다.`
+더없는 기쁨으로 간직하겠습니다.`,
+    englishMessage: `At the gentle threshold where winter yields to spring,
+we two who have walked our separate paths
+now turn to look in the same direction,
+stepping forward hand in hand as one.
+
+Cherishing and honoring each other,
+in joy and sorrow, in laughter and quiet tears,
+we promise to stand side by side as loving partners.
+
+We would be deeply honored and grateful
+to have you join us and share your blessing
+as we begin this lifelong journey together.`
   },
 
   // 5. 갤러리 사진 목록

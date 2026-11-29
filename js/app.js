@@ -11,6 +11,7 @@ function getConfig() {
 }
 
 function initApp() {
+  initLanguageToggle();
   renderContentFromConfig();
   initTheme();
   initBgm();
@@ -45,22 +46,37 @@ function renderContentFromConfig() {
     return;
   }
 
+  const isEn = (currentLanguage === 'en');
+
   // 브라우저 탭 타이틀
-  document.title = `${cfg.groom.name} & ${cfg.bride.name}의 모바일 청첩장`;
+  document.title = isEn
+    ? `${cfg.groom.englishName} & ${cfg.bride.englishName}'s Wedding Invitation`
+    : `${cfg.groom.name} & ${cfg.bride.name}의 모바일 청첩장`;
 
   // Hero 커플 이름
   const heroNames = document.getElementById('heroCoupleNames');
   if (heroNames) {
-    heroNames.innerHTML = `${cfg.groom.name} <span>&</span> ${cfg.bride.name}`;
+    if (isEn) {
+      heroNames.innerHTML = `${cfg.groom.englishName} <span>&</span> ${cfg.bride.englishName}`;
+    } else {
+      heroNames.innerHTML = `${cfg.groom.name} <span>&</span> ${cfg.bride.name}`;
+    }
   }
 
   // Hero 일시 & 장소 (요청: 시간까지 한 줄, 아랫줄에 장소)
   const heroDateVenue = document.getElementById('heroDateVenue');
   if (heroDateVenue) {
-    heroDateVenue.innerHTML = `
-      <span style="font-size: 14px; letter-spacing: 1px;">${cfg.weddingDate.year}.${String(cfg.weddingDate.month).padStart(2, '0')}.${String(cfg.weddingDate.day).padStart(2, '0')} ${cfg.weddingDate.dayOfWeek} ${cfg.weddingDate.time}</span>
-      <span style="font-size: 15px; font-weight: 500; color: var(--accent); letter-spacing: 2px;">${cfg.venue.name}</span>
-    `;
+    if (isEn) {
+      heroDateVenue.innerHTML = `
+        <span style="font-size: 14px; letter-spacing: 1px;">Sunday, February 28, 2027 at 11:00 AM</span>
+        <span style="font-size: 15px; font-weight: 500; color: var(--accent); letter-spacing: 2px;">${cfg.venue.englishName}</span>
+      `;
+    } else {
+      heroDateVenue.innerHTML = `
+        <span style="font-size: 14px; letter-spacing: 1px;">${cfg.weddingDate.year}.${String(cfg.weddingDate.month).padStart(2, '0')}.${String(cfg.weddingDate.day).padStart(2, '0')} ${cfg.weddingDate.dayOfWeek} ${cfg.weddingDate.time}</span>
+        <span style="font-size: 15px; font-weight: 500; color: var(--accent); letter-spacing: 2px;">${cfg.venue.name}</span>
+      `;
+    }
   }
 
   // Cover Image
@@ -89,48 +105,77 @@ function renderContentFromConfig() {
 
   // Greeting Message
   const greetingMsg = document.getElementById('greetingMessage');
-  if (greetingMsg && cfg.greeting.message) {
-    greetingMsg.textContent = cfg.greeting.message;
+  if (greetingMsg) {
+    greetingMsg.textContent = isEn ? (cfg.greeting.englishMessage || cfg.greeting.message) : cfg.greeting.message;
   }
 
   // Family Relations
   const groomFamily = document.getElementById('groomFamily');
   if (groomFamily) {
-    groomFamily.innerHTML = `
-      <span class="family-parents"><strong>${cfg.groom.father.name}</strong> · <strong>${cfg.groom.mother.name}</strong></span>
-      <span class="family-relation">의 ${cfg.groom.relation}</span>
-      <span class="family-child">${cfg.groom.name}</span>
-    `;
+    if (isEn) {
+      groomFamily.innerHTML = `
+        <span class="family-parents"><strong>${cfg.groom.father.name}</strong> & <strong>${cfg.groom.mother.name}</strong></span>
+        <span class="family-relation">'s eldest son</span>
+        <span class="family-child">${cfg.groom.englishName}</span>
+      `;
+    } else {
+      groomFamily.innerHTML = `
+        <span class="family-parents"><strong>${cfg.groom.father.name}</strong> · <strong>${cfg.groom.mother.name}</strong></span>
+        <span class="family-relation">의 ${cfg.groom.relation}</span>
+        <span class="family-child">${cfg.groom.name}</span>
+      `;
+    }
   }
 
   const brideFamily = document.getElementById('brideFamily');
   if (brideFamily) {
-    brideFamily.innerHTML = `
-      <span class="family-parents"><strong>${cfg.bride.father.name}</strong> · <strong>${cfg.bride.mother.name}</strong></span>
-      <span class="family-relation">의 ${cfg.bride.relation}</span>
-      <span class="family-child">${cfg.bride.name}</span>
-    `;
+    if (isEn) {
+      brideFamily.innerHTML = `
+        <span class="family-parents"><strong>${cfg.bride.father.name}</strong> & <strong>${cfg.bride.mother.name}</strong></span>
+        <span class="family-relation">'s eldest daughter</span>
+        <span class="family-child">${cfg.bride.englishName}</span>
+      `;
+    } else {
+      brideFamily.innerHTML = `
+        <span class="family-parents"><strong>${cfg.bride.father.name}</strong> · <strong>${cfg.bride.mother.name}</strong></span>
+        <span class="family-relation">의 ${cfg.bride.relation}</span>
+        <span class="family-child">${cfg.bride.name}</span>
+      `;
+    }
   }
 
   // Venue Info (요청: 더화이트베일 엔터 영어 & 4층 W홀 반영)
   const venueName = document.getElementById('venueName');
   if (venueName) {
-    venueName.innerHTML = `
-      ${cfg.venue.name}<br>
-      <span style="font-size: 15px; font-weight: 400; letter-spacing: 2.5px; color: var(--text-muted); display: block; margin-top: 4px;">${cfg.venue.englishName}</span>
-    `;
+    if (isEn) {
+      venueName.innerHTML = `
+        ${cfg.venue.englishName}<br>
+        <span style="font-size: 15px; font-weight: 400; letter-spacing: 2.5px; color: var(--text-muted); display: block; margin-top: 4px;">${cfg.venue.name}</span>
+      `;
+    } else {
+      venueName.innerHTML = `
+        ${cfg.venue.name}<br>
+        <span style="font-size: 15px; font-weight: 400; letter-spacing: 2.5px; color: var(--text-muted); display: block; margin-top: 4px;">${cfg.venue.englishName}</span>
+      `;
+    }
   }
 
   const venueHall = document.getElementById('venueHall');
   if (venueHall) {
-    venueHall.textContent = cfg.venue.hall;
+    venueHall.textContent = isEn ? "4F W Hall" : cfg.venue.hall;
   }
 
   const venueAddress = document.getElementById('venueAddress');
-  if (venueAddress) venueAddress.textContent = cfg.venue.address;
+  if (venueAddress) {
+    venueAddress.textContent = isEn
+      ? "14, Seochojungang-ro, Seocho-gu, Seoul, Republic of Korea"
+      : cfg.venue.address;
+  }
 
   const venueAddressDetail = document.getElementById('venueAddressDetail');
-  if (venueAddressDetail) venueAddressDetail.textContent = cfg.venue.addressDetail;
+  if (venueAddressDetail) {
+    venueAddressDetail.textContent = isEn ? "(The White Veil, 4F W Hall)" : cfg.venue.addressDetail;
+  }
 
   // Navi Links
   const linkKakao = document.getElementById('linkKakao');
@@ -144,40 +189,51 @@ function renderContentFromConfig() {
 
   // Render Accounts
   renderAccounts(cfg);
+
+  // Render UI static labels
+  applyStaticTranslations();
 }
 
 /**
  * 계좌 목록 렌더링
  */
 function renderAccounts(cfg) {
+  const isEn = (currentLanguage === 'en');
+  const t = TRANSLATIONS[currentLanguage] || TRANSLATIONS.ko;
+  const copyLabel = t.copyBtn;
+
   const groomAccountList = document.getElementById('groomAccountList');
   if (groomAccountList) {
+    const groomLabel = isEn ? `Groom ${cfg.groom.englishName}` : `신랑 ${cfg.groom.name}`;
+    const groomCopyMsg = isEn ? `Groom ${cfg.groom.englishName}'s account copied.` : `신랑 ${cfg.groom.name} 계좌번호가 복사되었습니다.`;
     let html = `
       <div class="account-card">
         <div class="account-info">
-          <span class="account-owner">신랑 ${cfg.groom.name}</span>
+          <span class="account-owner">${groomLabel}</span>
           <span class="account-details">${cfg.groom.account.bank} ${cfg.groom.account.number}</span>
         </div>
         <div style="display: flex; gap: 6px; align-items: center;">
-          <a href="https://qr.kakaopay.com" target="_blank" rel="noopener noreferrer" class="kakaopay-btn" title="카카오페이 송금">
+          <a href="https://qr.kakaopay.com" target="_blank" rel="noopener noreferrer" class="kakaopay-btn" title="${isEn ? 'KakaoPay' : '카카오페이 송금'}">
             <span>Pay</span>
           </a>
-          <button class="copy-btn" onclick="copyToClipboard('${cfg.groom.account.bank} ${cfg.groom.account.number}', '신랑 ${cfg.groom.name} 계좌번호가 복사되었습니다.')">
-            복사
+          <button class="copy-btn" onclick="copyToClipboard('${cfg.groom.account.bank} ${cfg.groom.account.number}', '${groomCopyMsg.replace(/'/g, "\\'")}')">
+            ${copyLabel}
           </button>
         </div>
       </div>
     `;
 
     cfg.groom.parentAccounts.forEach(acc => {
+      const parentLabel = isEn ? `Groom's ${acc.relation === '아버지' ? 'Father' : 'Mother'} ${acc.name}` : `신랑측 ${acc.relation} ${acc.name}`;
+      const parentCopyMsg = isEn ? `${acc.name}'s account copied.` : `${acc.relation} ${acc.name} 계좌번호가 복사되었습니다.`;
       html += `
         <div class="account-card">
           <div class="account-info">
-            <span class="account-owner">신랑측 ${acc.relation} ${acc.name}</span>
+            <span class="account-owner">${parentLabel}</span>
             <span class="account-details">${acc.bank} ${acc.number}</span>
           </div>
-          <button class="copy-btn" onclick="copyToClipboard('${acc.bank} ${acc.number}', '${acc.relation} ${acc.name} 계좌번호가 복사되었습니다.')">
-            복사
+          <button class="copy-btn" onclick="copyToClipboard('${acc.bank} ${acc.number}', '${parentCopyMsg.replace(/'/g, "\\'")}')">
+            ${copyLabel}
           </button>
         </div>
       `;
@@ -187,32 +243,36 @@ function renderAccounts(cfg) {
 
   const brideAccountList = document.getElementById('brideAccountList');
   if (brideAccountList) {
+    const brideLabel = isEn ? `Bride ${cfg.bride.englishName}` : `신부 ${cfg.bride.name}`;
+    const brideCopyMsg = isEn ? `Bride ${cfg.bride.englishName}'s account copied.` : `신부 ${cfg.bride.name} 계좌번호가 복사되었습니다.`;
     let html = `
       <div class="account-card">
         <div class="account-info">
-          <span class="account-owner">신부 ${cfg.bride.name}</span>
+          <span class="account-owner">${brideLabel}</span>
           <span class="account-details">${cfg.bride.account.bank} ${cfg.bride.account.number}</span>
         </div>
         <div style="display: flex; gap: 6px; align-items: center;">
-          <a href="https://qr.kakaopay.com" target="_blank" rel="noopener noreferrer" class="kakaopay-btn" title="카카오페이 송금">
+          <a href="https://qr.kakaopay.com" target="_blank" rel="noopener noreferrer" class="kakaopay-btn" title="${isEn ? 'KakaoPay' : '카카오페이 송금'}">
             <span>Pay</span>
           </a>
-          <button class="copy-btn" onclick="copyToClipboard('${cfg.bride.account.bank} ${cfg.bride.account.number}', '신부 ${cfg.bride.name} 계좌번호가 복사되었습니다.')">
-            복사
+          <button class="copy-btn" onclick="copyToClipboard('${cfg.bride.account.bank} ${cfg.bride.account.number}', '${brideCopyMsg.replace(/'/g, "\\'")}')">
+            ${copyLabel}
           </button>
         </div>
       </div>
     `;
 
     cfg.bride.parentAccounts.forEach(acc => {
+      const parentLabel = isEn ? `Bride's ${acc.relation === '아버지' ? 'Father' : 'Mother'} ${acc.name}` : `신부측 ${acc.relation} ${acc.name}`;
+      const parentCopyMsg = isEn ? `${acc.name}'s account copied.` : `${acc.relation} ${acc.name} 계좌번호가 복사되었습니다.`;
       html += `
         <div class="account-card">
           <div class="account-info">
-            <span class="account-owner">신부측 ${acc.relation} ${acc.name}</span>
+            <span class="account-owner">${parentLabel}</span>
             <span class="account-details">${acc.bank} ${acc.number}</span>
           </div>
-          <button class="copy-btn" onclick="copyToClipboard('${acc.bank} ${acc.number}', '${acc.relation} ${acc.name} 계좌번호가 복사되었습니다.')">
-            복사
+          <button class="copy-btn" onclick="copyToClipboard('${acc.bank} ${acc.number}', '${parentCopyMsg.replace(/'/g, "\\'")}')">
+            ${copyLabel}
           </button>
         </div>
       `;
@@ -233,10 +293,10 @@ function initBgm() {
       const playing = window.weddingAudio.toggle();
       if (playing) {
         bgmBtn.classList.add('playing');
-        bgmBtn.querySelector('.bgm-label').textContent = 'BGM ON';
+        bgmBtn.querySelector('.bgm-label').textContent = TRANSLATIONS[currentLanguage].bgmOn;
       } else {
         bgmBtn.classList.remove('playing');
-        bgmBtn.querySelector('.bgm-label').textContent = 'BGM';
+        bgmBtn.querySelector('.bgm-label').textContent = TRANSLATIONS[currentLanguage].bgmOff;
       }
     }
   });
@@ -283,7 +343,11 @@ function initCountdownAndCalendar() {
       if (secsEl) secsEl.textContent = String(seconds).padStart(2, '0');
 
       if (bannerEl) {
-        bannerEl.innerHTML = `${cfg.groom.name} & ${cfg.bride.name}의 결혼식이 <strong>${days}일</strong> 남았습니다.`;
+        if (currentLanguage === 'en') {
+          bannerEl.innerHTML = `<strong>${days} days</strong> left until ${cfg.groom.englishName} & ${cfg.bride.englishName}'s Wedding!`;
+        } else {
+          bannerEl.innerHTML = `${cfg.groom.name} & ${cfg.bride.name}의 결혼식이 <strong>${days}일</strong> 남았습니다.`;
+        }
       }
     } else {
       if (daysEl) daysEl.textContent = '00';
@@ -291,7 +355,11 @@ function initCountdownAndCalendar() {
       if (minsEl) minsEl.textContent = '00';
       if (secsEl) secsEl.textContent = '00';
       if (bannerEl) {
-        bannerEl.innerHTML = `소중한 발걸음으로 축복해 주셔서 <strong>감사합니다.</strong>`;
+        if (currentLanguage === 'en') {
+          bannerEl.innerHTML = `Thank you so much for celebrating with us today!`;
+        } else {
+          bannerEl.innerHTML = `소중한 발걸음으로 축복해 주셔서 <strong>감사합니다.</strong>`;
+        }
       }
     }
   }
@@ -1087,6 +1155,405 @@ function initThankyouMode() {
 
   if (now > weddingEnd) {
     banner.classList.add('active');
+  }
+}
+
+/**
+ * 16. 다국어 (KR / EN) 토글 기능
+ */
+let currentLanguage = 'ko';
+
+const TRANSLATIONS = {
+  ko: {
+    // 씰링 모달
+    envelopeHint: "실링을 터치하여 청첩장을 열어보세요",
+    envelopeOpen: "OPEN",
+    // 상단 네비
+    bgmOn: "BGM ON",
+    bgmOff: "BGM",
+    // 히어로
+    scroll: "SCROLL",
+    // 모시는 글
+    invitationTag: "INVITATION",
+    invitationTitle: "소중한 분들을 초대합니다",
+    contactBtn: "신랑 & 신부에게 연락하기",
+    // 캘린더
+    calendarTag: "CALENDAR",
+    calendarTitle: "소중한 날, 함께해 주세요",
+    days: "Days",
+    hours: "Hours",
+    mins: "Mins",
+    secs: "Secs",
+    googleCal: "📅 구글 캘린더 등록",
+    icsCal: "🍏 애플/기기 캘린더 (.ics)",
+    weatherTitle: "예식 당일 날씨 & 안내",
+    weatherDesc: "2월 말 서초동의 맑고 온화한 초봄 날씨가 예상됩니다. 실내 연회장이 쾌적하게 준비되어 있습니다.",
+    calDaysHeader: ["일", "월", "화", "수", "목", "금", "토"],
+    // 갤러리
+    gallerySlideBtn: "⇄ 슬라이드",
+    galleryGridBtn: "⊞ 그리드",
+    // 오시는 길
+    locationTag: "LOCATION",
+    locationTitle: "오시는 길",
+    copyAddressBtn: "주소 복사",
+    mapGuide: "아래 버튼을 눌러 원하시는 지도로 바로 길안내를 받으세요.",
+    tSubwayTag: "지하철",
+    tSubwayText: "<strong>3호선 남부터미널역 4번 출구</strong> (도보 2분)",
+    tBusTag: "버스",
+    tBusText: "<strong>남부터미널 / 서초동예술의전당</strong> 하차",
+    tParkingTag: "주차",
+    tParkingText: "<strong>맞은편 전용 주차타워</strong> (하객 2시간 무료 주차)",
+    // 마음 전하실 곳
+    accountTag: "ACCOUNT",
+    accountTitle: "마음 전하실 곳",
+    accountDesc: "참석이 어려우신 분들을 위해<br>축하의 마음을 전할 수 있는 계좌번호를 안내해 드립니다.",
+    groomAccordion: "신랑측 계좌번호 확인하기",
+    brideAccordion: "신부측 계좌번호 확인하기",
+    copyBtn: "복사",
+    // 참석 전달
+    rsvpTag: "RSVP",
+    rsvpTitle: "참석 여부 전달하기",
+    rsvpDesc: "원활한 연회 및 예식 준비를 위해<br>참석 여부를 미리 알려주시면 감사하겠습니다.",
+    rsvpOpenNew: "화면이 잘 보이지 않으시면 새 창으로 열기 ↗",
+    // 공유
+    shareTag: "SHARE",
+    shareTitle: "모바일 청첩장 공유하기",
+    shareKakao: "공유하기",
+    shareCopyLink: "링크 복사",
+    // 연락처 모달
+    contactModalTitle: "축하 연락하기",
+    groomRole: "신랑",
+    brideRole: "신부",
+    // 토스트
+    copiedMsg: "복사되었습니다.",
+    linkCopiedMsg: "청첩장 링크가 복사되었습니다.",
+    addrCopiedMsg: "예식장 주소가 복사되었습니다.",
+    icsDownloadedMsg: "캘린더 일정이 다운로드되었습니다.",
+    // 감사장 배너
+    thankyouTitle: "소중한 축복에 마음 깊이 감사드립니다",
+    thankyouDesc: "저희 두 사람의 새로운 시작을 함께 축복해 주신 모든 분들의 따뜻한 마음을 평생 잊지 않고 행복하게 잘 살겠습니다.",
+    // 지도 위 장소명
+    mapPinLabel: "더화이트베일 4층 W홀"
+  },
+  en: {
+    // 씰링 모달
+    envelopeHint: "Tap the seal to open the wedding invitation",
+    envelopeOpen: "OPEN",
+    // 상단 네비
+    bgmOn: "BGM ON",
+    bgmOff: "BGM",
+    // 히어로
+    scroll: "SCROLL",
+    // 모시는 글
+    invitationTag: "INVITATION",
+    invitationTitle: "Warmly Invited to Our Wedding",
+    contactBtn: "Contact Groom & Bride",
+    // 캘린더
+    calendarTag: "CALENDAR",
+    calendarTitle: "Save Our Special Day",
+    days: "Days",
+    hours: "Hours",
+    mins: "Mins",
+    secs: "Secs",
+    googleCal: "📅 Add to Google Calendar",
+    icsCal: "🍏 Apple / Device (.ics)",
+    weatherTitle: "Weather & Venue Notice",
+    weatherDesc: "Pleasant late-winter / early-spring weather expected in Seocho. The banquet hall is comfortably climate-controlled.",
+    calDaysHeader: ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"],
+    // 갤러리
+    gallerySlideBtn: "⇄ Slides",
+    galleryGridBtn: "⊞ Grid",
+    // 오시는 길
+    locationTag: "LOCATION",
+    locationTitle: "Getting Here",
+    copyAddressBtn: "Copy Address",
+    mapGuide: "Tap a button below to open directions in your map app.",
+    tSubwayTag: "Subway",
+    tSubwayText: "<strong>Line 3 Nambu Bus Terminal Station Exit 4</strong> (2 min walk)",
+    tBusTag: "Bus",
+    tBusText: "Get off at <strong>Nambu Bus Terminal / Seoul Arts Center</strong>",
+    tParkingTag: "Parking",
+    tParkingText: "<strong>Dedicated parking tower opposite the venue</strong> (2 hours free)",
+    // 마음 전하실 곳
+    accountTag: "ACCOUNT",
+    accountTitle: "Send Congratulations",
+    accountDesc: "For those unable to attend in person,<br>we share our account details with humble gratitude.",
+    groomAccordion: "Groom's Family Account",
+    brideAccordion: "Bride's Family Account",
+    copyBtn: "Copy",
+    // 참석 전달
+    rsvpTag: "RSVP",
+    rsvpTitle: "RSVP",
+    rsvpDesc: "Please let us know if you can join us<br>so we may prepare the banquet with care.",
+    rsvpOpenNew: "Open RSVP form in new tab ↗",
+    // 공유
+    shareTag: "SHARE",
+    shareTitle: "Share Invitation",
+    shareKakao: "Share",
+    shareCopyLink: "Copy Link",
+    // 연락처 모달
+    contactModalTitle: "Contact Us",
+    groomRole: "Groom",
+    brideRole: "Bride",
+    // 토스트
+    copiedMsg: "Copied to clipboard.",
+    linkCopiedMsg: "Invitation link copied.",
+    addrCopiedMsg: "Venue address copied.",
+    icsDownloadedMsg: "Calendar event downloaded.",
+    // 감사장 배너
+    thankyouTitle: "With Heartfelt Gratitude",
+    thankyouDesc: "We will forever cherish the warmth and love you shared as we begin our journey together.",
+    // 지도 위 장소명
+    mapPinLabel: "The White Veil 4F W Hall"
+  }
+};
+
+function initLanguageToggle() {
+  const toggleBtn = document.getElementById('langToggleBtn');
+  if (!toggleBtn) return;
+
+  const savedLang = localStorage.getItem('wedding_lang') || 'ko';
+  currentLanguage = savedLang;
+  updateLanguageUI();
+
+  toggleBtn.addEventListener('click', () => {
+    currentLanguage = (currentLanguage === 'ko') ? 'en' : 'ko';
+    localStorage.setItem('wedding_lang', currentLanguage);
+    updateLanguageUI();
+    renderContentFromConfig();
+    updateCountdownTextOnly();
+  });
+}
+
+function updateLanguageUI() {
+  const toggleBtn = document.getElementById('langToggleBtn');
+  if (!toggleBtn) return;
+
+  const options = toggleBtn.querySelectorAll('.lang-option');
+  options.forEach(opt => {
+    if (opt.getAttribute('data-lang') === currentLanguage) {
+      opt.classList.add('active');
+    } else {
+      opt.classList.remove('active');
+    }
+  });
+
+  document.documentElement.setAttribute('lang', currentLanguage);
+}
+
+function applyStaticTranslations() {
+  const t = TRANSLATIONS[currentLanguage] || TRANSLATIONS.ko;
+
+  // 씰링 모달
+  const envHint = document.querySelector('.envelope-hint');
+  if (envHint) envHint.textContent = t.envelopeHint;
+
+  // 섹션 태그 및 타이틀
+  const greetingSec = document.getElementById('greeting');
+  if (greetingSec) {
+    const tag = greetingSec.querySelector('.section-tag');
+    const title = greetingSec.querySelector('.section-title');
+    if (tag) tag.textContent = t.invitationTag;
+    if (title) title.textContent = t.invitationTitle;
+  }
+
+  const contactTriggerBtn = document.getElementById('contactTriggerBtn');
+  if (contactTriggerBtn) {
+    contactTriggerBtn.innerHTML = `
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
+      ${t.contactBtn}
+    `;
+  }
+
+  // 캘린더 섹션
+  const calSec = document.getElementById('calendar');
+  if (calSec) {
+    const tag = calSec.querySelector('.section-tag');
+    const title = calSec.querySelector('.section-title');
+    if (tag) tag.textContent = t.calendarTag;
+    if (title) title.textContent = t.calendarTitle;
+  }
+
+  const thList = document.querySelectorAll('.calendar-table thead th');
+  if (thList.length === 7) {
+    t.calDaysHeader.forEach((dayStr, idx) => {
+      thList[idx].textContent = dayStr;
+    });
+  }
+
+  const countItems = document.querySelectorAll('.countdown-item .count-label');
+  if (countItems.length === 4) {
+    countItems[0].textContent = t.days;
+    countItems[1].textContent = t.hours;
+    countItems[2].textContent = t.mins;
+    countItems[3].textContent = t.secs;
+  }
+
+  const btnGcal = document.getElementById('btnGoogleCalendar');
+  if (btnGcal) btnGcal.querySelector('span').textContent = t.googleCal;
+
+  const btnIcs = document.getElementById('btnIcsCalendar');
+  if (btnIcs) btnIcs.querySelector('span').textContent = t.icsCal;
+
+  const weatherCard = document.querySelector('.weather-content');
+  if (weatherCard) {
+    const h5 = weatherCard.querySelector('h5');
+    const p = weatherCard.querySelector('p');
+    if (h5) h5.textContent = t.weatherTitle;
+    if (p) p.textContent = t.weatherDesc;
+  }
+
+  // 갤러리 모드 버튼
+  const btnSlide = document.getElementById('btnGallerySlider');
+  if (btnSlide) btnSlide.querySelector('span').textContent = t.gallerySlideBtn;
+  const btnGrid = document.getElementById('btnGalleryGrid');
+  if (btnGrid) btnGrid.querySelector('span').textContent = t.galleryGridBtn;
+
+  // 오시는 길
+  const locSec = document.getElementById('location');
+  if (locSec) {
+    const tag = locSec.querySelector('.section-tag');
+    const title = locSec.querySelector('.section-title');
+    if (tag) tag.textContent = t.locationTag;
+    if (title) title.textContent = t.locationTitle;
+  }
+
+  const copyAddrBtn = document.getElementById('copyAddressBtn');
+  if (copyAddrBtn) {
+    copyAddrBtn.innerHTML = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      ${t.copyAddressBtn}
+    `;
+  }
+
+  const mapGuideP = document.querySelector('.map-embed-overlay p:last-child');
+  if (mapGuideP) mapGuideP.textContent = t.mapGuide;
+
+  const tItems = document.querySelectorAll('.transport-item-slim');
+  if (tItems.length >= 3) {
+    tItems[0].querySelector('.transport-tag').textContent = t.tSubwayTag;
+    tItems[0].querySelector('.transport-text').innerHTML = t.tSubwayText;
+
+    tItems[1].querySelector('.transport-tag').textContent = t.tBusTag;
+    tItems[1].querySelector('.transport-text').innerHTML = t.tBusText;
+
+    tItems[2].querySelector('.transport-tag').textContent = t.tParkingTag;
+    tItems[2].querySelector('.transport-text').innerHTML = t.tParkingText;
+  }
+
+  // 마음 전하실 곳
+  const accSec = document.getElementById('account');
+  if (accSec) {
+    const tag = accSec.querySelector('.section-tag');
+    const title = accSec.querySelector('.section-title');
+    if (tag) tag.textContent = t.accountTag;
+    if (title) title.textContent = t.accountTitle;
+  }
+
+  const accDesc = document.querySelector('.account-desc');
+  if (accDesc) accDesc.innerHTML = t.accountDesc;
+
+  const accHeaders = document.querySelectorAll('.accordion-header .accordion-title');
+  if (accHeaders.length >= 2) {
+    accHeaders[0].textContent = t.groomAccordion;
+    accHeaders[1].textContent = t.brideAccordion;
+  }
+
+  // RSVP
+  const rsvpSec = document.getElementById('rsvp');
+  if (rsvpSec) {
+    const tag = rsvpSec.querySelector('.section-tag');
+    const title = rsvpSec.querySelector('.section-title');
+    if (tag) tag.textContent = t.rsvpTag;
+    if (title) title.textContent = t.rsvpTitle;
+  }
+
+  const rsvpDesc = document.querySelector('.rsvp-desc');
+  if (rsvpDesc) rsvpDesc.innerHTML = t.rsvpDesc;
+
+  const rsvpOpenA = document.querySelector('.rsvp-card div a');
+  if (rsvpOpenA) rsvpOpenA.textContent = t.rsvpOpenNew;
+
+  // 공유
+  const shareSec = document.getElementById('share');
+  if (shareSec) {
+    const tag = shareSec.querySelector('.section-tag');
+    const title = shareSec.querySelector('h3');
+    if (tag) tag.textContent = t.shareTag;
+    if (title) title.textContent = t.shareTitle;
+  }
+
+  const shareKakao = document.getElementById('shareKakaoBtn');
+  if (shareKakao) {
+    shareKakao.innerHTML = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3C6.48 3 2 6.58 2 11c0 2.87 1.86 5.39 4.67 6.72l-.96 3.56a.5.5 0 0 0 .73.54l4.24-2.82c.43.04.87.06 1.32.06 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+      </svg>
+      ${t.shareKakao}
+    `;
+  }
+
+  const copyLinkBtn = document.getElementById('copyLinkBtn');
+  if (copyLinkBtn) {
+    copyLinkBtn.innerHTML = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+      ${t.shareCopyLink}
+    `;
+  }
+
+  // 연락처 모달 헤더
+  const contactModalTitle = document.querySelector('.modal-sheet-title');
+  if (contactModalTitle) contactModalTitle.textContent = t.contactModalTitle;
+  const contactRoles = document.querySelectorAll('.contact-role');
+  if (contactRoles.length >= 2) {
+    contactRoles[0].textContent = t.groomRole;
+    contactRoles[1].textContent = t.brideRole;
+  }
+
+  // 감사장 배너
+  const thankyouBanner = document.getElementById('thankyouBanner');
+  if (thankyouBanner) {
+    const h4 = thankyouBanner.querySelector('h4');
+    const p = thankyouBanner.querySelector('p');
+    if (h4) h4.textContent = t.thankyouTitle;
+    if (p) p.textContent = t.thankyouDesc;
+  }
+
+  // 지도 위 장소명
+  const mapPinLabel = document.querySelector('.map-embed-overlay p:first-child');
+  if (mapPinLabel) mapPinLabel.textContent = t.mapPinLabel;
+}
+
+function updateCountdownTextOnly() {
+  const cfg = getConfig();
+  if (!cfg) return;
+  const targetDate = new Date(cfg.weddingDate.isoString);
+  const now = new Date();
+  const diff = targetDate - now;
+  const bannerEl = document.getElementById('countdownBanner');
+  if (!bannerEl) return;
+
+  if (diff > 0) {
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    if (currentLanguage === 'en') {
+      bannerEl.innerHTML = `<strong>${days} days</strong> left until ${cfg.groom.englishName} & ${cfg.bride.englishName}'s Wedding!`;
+    } else {
+      bannerEl.innerHTML = `${cfg.groom.name} & ${cfg.bride.name}의 결혼식이 <strong>${days}일</strong> 남았습니다.`;
+    }
+  } else {
+    if (currentLanguage === 'en') {
+      bannerEl.innerHTML = `Thank you so much for celebrating with us today!`;
+    } else {
+      bannerEl.innerHTML = `소중한 발걸음으로 축복해 주셔서 <strong>감사합니다.</strong>`;
+    }
   }
 }
 

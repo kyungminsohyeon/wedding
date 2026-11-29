@@ -218,6 +218,45 @@ body::before {
   letter-spacing: 0.5px;
 }
 
+/* 언어 변경 (KR | EN) 토글 버튼 */
+.lang-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 30px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-family: var(--font-sans);
+  color: var(--text-muted);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: 0.5px;
+}
+
+.lang-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.lang-option {
+  font-weight: 500;
+  transition: color 0.2s ease, font-weight 0.2s ease;
+}
+
+.lang-option.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.lang-divider {
+  opacity: 0.35;
+  font-size: 9px;
+}
+
 /* 꽃잎/눈꽃 토글 버튼 (BGM 버튼 옆) */
 .petal-toggle-btn {
   width: 34px;
