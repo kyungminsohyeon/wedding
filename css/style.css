@@ -132,6 +132,10 @@ body::before {
   pointer-events: none;
 }
 
+#introEnvelope.opened {
+  display: block; /* 또는 원하는 스타일 */
+}
+
 .envelope-card {
   width: 100%;
   max-width: 360px;
@@ -623,7 +627,6 @@ html[lang="en"] .copy-address-btn {
    ========================================================================== */
 .hero-section {
   position: relative;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

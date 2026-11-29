@@ -27,7 +27,7 @@ const WEDDING_CONFIG = {
         relation: "아버지",
         name: "진구영",
         bank: "산업은행",
-        number: "020 0403 4820 312",
+        number: "020-0403-4820-312",
         holder: "진구영"
       }
     ]
@@ -55,8 +55,8 @@ const WEDDING_CONFIG = {
       {
         relation: "아버지",
         name: "박노재",
-        bank: "하나은행",
-        number: "220-987-654321",
+        bank: "기업은행",
+        number: "112-063821-02-019",
         holder: "박노재"
       }
     ]

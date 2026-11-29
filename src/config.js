@@ -248,8 +248,8 @@ as we begin this lifelong journey together.`
     }
   ],
 
-  coverImage: "assets/images/opt_HO_01403.jpg",
-  coverImageFull: "assets/images/HO_01403.jpg"
+  coverImage: "assets/images/main.jpeg",
+  coverImageFull: "assets/images/main.jpeg"
 };
 
 export default WEDDING_CONFIG;

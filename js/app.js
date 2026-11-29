@@ -105,9 +105,9 @@ function renderContentFromConfig() {
 
   // Contact Name
   const contactName = document.getElementsByClassName('contact-name');
-  if (contactName) {
-    contactName[0].innerHTML = isEn ? (cfg.groom.englishName || cfg.groom.name) : cfg.groom.name;
-    contactName[1].innerHTML = isEn ? (cfg.bride.englishName || cfg.bride.name) : cfg.bride.name;
+  if (contactName.length >= 2) {
+    contactName[0].innerText = isEn ? (cfg.groom.englishName || cfg.groom.name) : cfg.groom.name;
+    contactName[1].innerText = isEn ? (cfg.bride.englishName || cfg.bride.name) : cfg.bride.name;
   }
 
 
@@ -963,7 +963,11 @@ function initIntroEnvelope() {
   const overlay = document.getElementById('introEnvelope');
   const openBtn = document.getElementById('sealOpenBtn');
   if (!overlay) return;
-
+  if (openBtn) {
+    console.log('openBtn found, adding event listeners');
+    openBtn.addEventListener('click', handleOpenEnvelope);
+    openBtn.addEventListener('touchend', handleOpenEnvelope);
+  }
   const hasOpened = sessionStorage.getItem('wedding_intro_opened');
   if (hasOpened === 'true') {
     overlay.classList.add('opened');
@@ -1266,7 +1270,7 @@ const TRANSLATIONS = {
     googleCal: "📅 Add to Google Calendar",
     icsCal: "🍏 Apple / Device (.ics)",
     weatherTitle: "Weather & Venue Notice",
-    weatherDesc: "Pleasant late-winter / early-spring weather expected in Seocho. The banquet hall is comfortably climate-controlled.",
+    weatherDesc: "Pleasant late-winter / early-spring weather expected in Seoul.",
     calDaysHeader: ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"],
     // 갤러리
     gallerySlideBtn: "⇄ Slides",
