@@ -68,7 +68,7 @@ function renderContentFromConfig() {
   if (heroDateVenue) {
     if (isEn) {
       heroDateVenue.innerHTML = `
-        <span style="font-size: 14px; letter-spacing: 1px;">Sunday, February 28, 2027 at 11:00 AM</span>
+        <span style="font-size: 14px; letter-spacing: 1px;">Sunday, February 28, 2027, at 11:00 AM</span>
         <span style="font-size: 15px; font-weight: 500; color: var(--accent); letter-spacing: 2px;">${cfg.venue.englishName}</span>
       `;
     } else {
@@ -842,7 +842,7 @@ function initShare() {
           title: `${cfg.groom.name} & ${cfg.bride.name}의 모바일 청첩장`,
           text: `저희 두 사람의 새로운 시작을 함께 축복해 주세요.`,
           url: window.location.href
-        }).catch(() => {});
+        }).catch(() => { });
       } else {
         copyToClipboard(window.location.href, '청첩장 링크가 복사되었습니다. 카카오톡이나 메시지로 공유해 보세요!');
       }
@@ -853,7 +853,7 @@ function initShare() {
 /**
  * 클립보드 복사 헬퍼 함수
  */
-window.copyToClipboard = function(text, successMsg = '복사되었습니다.') {
+window.copyToClipboard = function (text, successMsg = '복사되었습니다.') {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => {
       showToast(successMsg);
@@ -968,7 +968,7 @@ function initIntroEnvelope() {
       e.stopPropagation();
     }
     if (overlay.classList.contains('opened')) return;
-    
+
     overlay.classList.add('opened');
     sessionStorage.setItem('wedding_intro_opened', 'true');
 
@@ -1245,8 +1245,8 @@ const TRANSLATIONS = {
     // 히어로
     scroll: "SCROLL",
     // 모시는 글
-    invitationTag: "INVITATION",
-    invitationTitle: "Warmly Invited to Our Wedding",
+    invitationTag: "",
+    invitationTitle: "INVITATION",
     contactBtn: "Contact Groom & Bride",
     // 캘린더
     calendarTag: "CALENDAR",
@@ -1556,4 +1556,16 @@ function updateCountdownTextOnly() {
     }
   }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 영어 모드인지 확인하는 조건 (예: 특정 언어 설정 값 확인)
+  const isEnglishMode = document.documentElement.lang === 'en'; // HTML lang 속성 확인
+  
+  if (isEnglishMode) {
+    const familyTreeBox = document.querySelector('.family-tree');
+    if (familyTreeBox) {
+      familyTreeBox.style.display = 'none'; // .family-tree 박스를 숨김
+    }
+  }
+});
 
