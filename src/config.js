@@ -27,7 +27,7 @@ const WEDDING_CONFIG = {
         relation: "아버지",
         name: "진구영",
         bank: "산업은행",
-        number: "020 0403 4820 312",
+        number: "020-0403-4820-312",
         holder: "진구영"
       }
     ]
@@ -48,15 +48,15 @@ const WEDDING_CONFIG = {
     },
     account: {
       bank: "신한은행",
-      number: "110525153357",
+      number: "110-525-153357",
       holder: "박소현"
     },
     parentAccounts: [
       {
         relation: "아버지",
         name: "박노재",
-        bank: "하나은행",
-        number: "220-987-654321",
+        bank: "기업은행",
+        number: "112-063821-02-019",
         holder: "박노재"
       }
     ]
@@ -96,7 +96,7 @@ const WEDDING_CONFIG = {
     }
   },
 
-  // 4. 감성 초대 문구
+  // 4. 감성 초대 문구 (2월 28일 늦겨울/초봄 감성)
   greeting: {
     title: "소중한 분들을 초대합니다",
     subtitle: "Two are better than one",
@@ -111,40 +111,39 @@ const WEDDING_CONFIG = {
 
 저희의 새로운 시작을 함께 축복해 주시면
 더없는 기쁨으로 간직하겠습니다.`,
-    englishMessage: `At the gentle threshold where winter yields to spring,
-we two who have walked our separate paths
-now turn to look in the same direction,
-stepping forward hand in hand as one.
+    englishMessage: `As winter draws to a close and the first whispers of spring arrive, 
+two hearts who have walked different paths now 
+choose to look in the same direction and journey forward as one.
 
-Cherishing and honoring each other,
-in joy and sorrow, in laughter and quiet tears,
-we promise to stand side by side as loving partners.
+With love and respect for one another, 
+we promise to be a source of warmth and comfort, 
+standing by each other's side through life's joys and sorrows.
 
-We would be deeply honored and grateful
-to have you join us and share your blessing
-as we begin this lifelong journey together.`
+It would mean the world to us 
+if you would join us in celebrating 
+and blessing the beginning of our new journey together.`
   },
 
   // 5. 갤러리 사진 목록
   gallery: [
     {
-      full: "assets/images/FullSizeRender__1_.jpeg",
-      opt: "assets/images/opt_FullSizeRender__1_.jpeg",
-      thumb: "assets/images/opt_FullSizeRender__1_.jpeg",
+      full: "assets/images/HO_01437.jpg",
+      opt: "assets/images/opt_HO_01437.jpg",
+      thumb: "assets/images/opt_HO_01437.jpg",
       alt: "웨딩 화보 1",
       aspect: "portrait"
     },
     {
-      full: "assets/images/FullSizeRender__2_.jpeg",
-      opt: "assets/images/opt_FullSizeRender__2_.jpeg",
-      thumb: "assets/images/opt_FullSizeRender__2_.jpeg",
+      full: "assets/images/HO_00185.jpg",
+      opt: "assets/images/opt_HO_00185.jpg",
+      thumb: "assets/images/opt_HO_00185.jpg",
       alt: "웨딩 화보 2",
       aspect: "portrait"
     },
     {
-      full: "assets/images/FullSizeRender__3_.jpeg",
-      opt: "assets/images/opt_FullSizeRender__3_.jpeg",
-      thumb: "assets/images/opt_FullSizeRender__3_.jpeg",
+      full: "assets/images/HO_00110.jpg",
+      opt: "assets/images/opt_HO_00110.jpg",
+      thumb: "assets/images/opt_HO_00110.jpg",
       alt: "웨딩 화보 3",
       aspect: "portrait"
     },
@@ -156,25 +155,25 @@ as we begin this lifelong journey together.`
       aspect: "portrait"
     },
     {
-      full: "assets/images/HO_00110.jpg",
-      opt: "assets/images/opt_HO_00110.jpg",
-      thumb: "assets/images/opt_HO_00110.jpg",
+      full: "assets/images/FullSizeRender__1_.jpeg",
+      opt: "assets/images/opt_FullSizeRender__1_.jpeg",
+      thumb: "assets/images/opt_FullSizeRender__1_.jpeg",
       alt: "웨딩 화보 5",
-      aspect: "portrait"
-    },
-    {
-      full: "assets/images/HO_00185.jpg",
-      opt: "assets/images/opt_HO_00185.jpg",
-      thumb: "assets/images/opt_HO_00185.jpg",
-      alt: "웨딩 화보 6",
       aspect: "portrait"
     },
     {
       full: "assets/images/HO_00241.jpg",
       opt: "assets/images/opt_HO_00241.jpg",
       thumb: "assets/images/opt_HO_00241.jpg",
-      alt: "웨딩 화보 7",
+      alt: "웨딩 화보 6",
       aspect: "portrait"
+    },
+    {
+      full: "assets/images/HO_01403.jpg",
+      opt: "assets/images/opt_HO_01403.jpg",
+      thumb: "assets/images/opt_HO_01403.jpg",
+      alt: "웨딩 화보 7",
+      aspect: "landscape"
     },
     {
       full: "assets/images/HO_00435.jpg",
@@ -184,9 +183,9 @@ as we begin this lifelong journey together.`
       aspect: "portrait"
     },
     {
-      full: "assets/images/HO_00840.jpg",
-      opt: "assets/images/opt_HO_00840.jpg",
-      thumb: "assets/images/opt_HO_00840.jpg",
+      full: "assets/images/FullSizeRender__2_.jpeg",
+      opt: "assets/images/opt_FullSizeRender__2_.jpeg",
+      thumb: "assets/images/opt_FullSizeRender__2_.jpeg",
       alt: "웨딩 화보 9",
       aspect: "portrait"
     },
@@ -198,32 +197,32 @@ as we begin this lifelong journey together.`
       aspect: "portrait"
     },
     {
+      full: "assets/images/HO_00840.jpg",
+      opt: "assets/images/opt_HO_00840.jpg",
+      thumb: "assets/images/opt_HO_00840.jpg",
+      alt: "웨딩 화보 11",
+      aspect: "portrait"
+    },
+    {
       full: "assets/images/HO_01139.jpg",
       opt: "assets/images/opt_HO_01139.jpg",
       thumb: "assets/images/opt_HO_01139.jpg",
-      alt: "웨딩 화보 11",
+      alt: "웨딩 화보 12",
+      aspect: "portrait"
+    },
+    {
+      full: "assets/images/HO_00363_2.jpg",
+      opt: "assets/images/opt_HO_00363_2.jpg",
+      thumb: "assets/images/opt_HO_00363_2.jpg",
+      alt: "웨딩 화보 13",
       aspect: "portrait"
     },
     {
       full: "assets/images/HO_01210.jpg",
       opt: "assets/images/opt_HO_01210.jpg",
       thumb: "assets/images/opt_HO_01210.jpg",
-      alt: "웨딩 화보 12",
-      aspect: "landscape"
-    },
-    {
-      full: "assets/images/HO_01403.jpg",
-      opt: "assets/images/opt_HO_01403.jpg",
-      thumb: "assets/images/opt_HO_01403.jpg",
-      alt: "웨딩 화보 13",
-      aspect: "landscape"
-    },
-    {
-      full: "assets/images/HO_01437.jpg",
-      opt: "assets/images/opt_HO_01437.jpg",
-      thumb: "assets/images/opt_HO_01437.jpg",
       alt: "웨딩 화보 14",
-      aspect: "portrait"
+      aspect: "landscape"
     },
     {
       full: "assets/images/HO_01586.jpg",
@@ -245,6 +244,13 @@ as we begin this lifelong journey together.`
       thumb: "assets/images/opt_HO_01978.jpg",
       alt: "웨딩 화보 17",
       aspect: "portrait"
+    },
+    {
+      full: "assets/images/FullSizeRender__3_.jpeg",
+      opt: "assets/images/opt_FullSizeRender__3_.jpeg",
+      thumb: "assets/images/opt_FullSizeRender__3_.jpeg",
+      alt: "웨딩 화보 18",
+      aspect: "portrait"
     }
   ],
 
@@ -252,4 +258,6 @@ as we begin this lifelong journey together.`
   coverImageFull: "사진/main.jpeg"
 };
 
-export default WEDDING_CONFIG;
+if (typeof window !== 'undefined') {
+  window.WEDDING_CONFIG = WEDDING_CONFIG;
+}
