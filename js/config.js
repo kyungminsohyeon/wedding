@@ -211,38 +211,45 @@ and blessing the beginning of our new journey together.`
       aspect: "portrait"
     },
     {
+      full: "assets/images/HO_00363_2.jpg",
+      opt: "assets/images/opt_HO_00363_2.jpg",
+      thumb: "assets/images/opt_HO_00363_2.jpg",
+      alt: "웨딩 화보 13",
+      aspect: "portrait"
+    },
+    {
       full: "assets/images/HO_01210.jpg",
       opt: "assets/images/opt_HO_01210.jpg",
       thumb: "assets/images/opt_HO_01210.jpg",
-      alt: "웨딩 화보 13",
+      alt: "웨딩 화보 14",
       aspect: "landscape"
     },
     {
       full: "assets/images/HO_01586.jpg",
       opt: "assets/images/opt_HO_01586.jpg",
       thumb: "assets/images/opt_HO_01586.jpg",
-      alt: "웨딩 화보 14",
+      alt: "웨딩 화보 15",
       aspect: "landscape"
     },
     {
       full: "assets/images/HO_01788.jpg",
       opt: "assets/images/opt_HO_01788.jpg",
       thumb: "assets/images/opt_HO_01788.jpg",
-      alt: "웨딩 화보 15",
+      alt: "웨딩 화보 16",
       aspect: "landscape"
     },
     {
       full: "assets/images/HO_01978.jpg",
       opt: "assets/images/opt_HO_01978.jpg",
       thumb: "assets/images/opt_HO_01978.jpg",
-      alt: "웨딩 화보 116",
+      alt: "웨딩 화보 17",
       aspect: "portrait"
     },
     {
       full: "assets/images/FullSizeRender__3_.jpeg",
       opt: "assets/images/opt_FullSizeRender__3_.jpeg",
       thumb: "assets/images/opt_FullSizeRender__3_.jpeg",
-      alt: "웨딩 화보 17",
+      alt: "웨딩 화보 18",
       aspect: "portrait"
     }
   ],
