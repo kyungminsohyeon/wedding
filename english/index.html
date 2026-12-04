@@ -412,12 +412,12 @@
           <label class="form-label">참석 여부</label>
           <div class="radio-group">
             <label class="radio-btn-label">
-              <input type="radio" name="rsvpAttendance" value="참석" checked required>
+              <input type="radio" name="rsvpAttendance" value="참석합니다. Yes" checked required>
               참석 가능
             </label>
 
             <label class="radio-btn-label">
-              <input type="radio" name="rsvpAttendance" value="불참">
+              <input type="radio" name="rsvpAttendance" value="참석하지 않습니다 No">
               마음으로 축하 (불참)
             </label>
           </div>
@@ -437,10 +437,10 @@
           동행 인원 (본인 포함)
         </label>
         <select id="rsvpCount" name="rsvpCount" class="form-select" required>
-          <option value="1명">1명 (본인)</option>
-          <option value="2명">2명</option>
-          <option value="3명">3명</option>
-          <option value="4명 이상">4명 이상</option>
+          <option value="1">1명 (본인)</option>
+          <option value="2">2명</option>
+          <option value="3">3명</option>
+          <option value="4명 이상 (4+ guests)">4명 이상</option>
         </select>
       </div>
 
@@ -450,9 +450,9 @@
           식사 여부
         </label>
         <select id="rsvpMeal" name="rsvpMeal" class="form-select" required>
-          <option value="식사 예정">식사 예정</option>
-          <option value="식사 안 함">식사 안 함</option>
-          <option value="미정">미정</option>
+          <option value="식사 예정 Yes">식사 예정</option>
+          <option value="식사 안 함 No">식사 안 함</option>
+          <option value="미정 TBD">미정</option>
         </select>
       </div>
 
