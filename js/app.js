@@ -1582,3 +1582,98 @@ function updateCountdownTextOnly() {
     }
   }
 }
+
+
+const RSVP_FORM_URL =
+  "https://docs.google.com/forms/d/1gkoix-sYNahkL5h-VgjDD9INf8h60voor0fOLe7PQXU/formResponse";
+
+// Google Forms 질문별 entry ID
+const RSVP_ENTRIES = {
+  attendance: "entry.877086558",
+  name: "entry.1498135098",
+  count: "entry.1424661284",
+  meal: "entry.859754816",
+  memo: "entry.2606285"
+};
+
+const form = document.getElementById("rsvpForm");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  const submitButton = form.querySelector(
+    'button[type="submit"]'
+  );
+
+  const originalText = submitButton.textContent;
+
+  // 입력값 수집 (Google Forms는 application/x-www-form-urlencoded 형식 사용)
+  const data = new URLSearchParams();
+
+  data.append(
+    RSVP_ENTRIES.attendance,
+    form.querySelector('[name="rsvpAttendance"]:checked').value
+  );
+
+  data.append(
+    RSVP_ENTRIES.name,
+    document.getElementById("rsvpName").value.trim()
+  );
+
+  data.append(
+    RSVP_ENTRIES.count,
+    document.getElementById("rsvpCount").value
+  );
+
+  data.append(
+    RSVP_ENTRIES.meal,
+    document.getElementById("rsvpMeal").value
+  );
+
+  data.append(
+    RSVP_ENTRIES.memo,
+    document.getElementById("rsvpMemo").value.trim()
+  );
+
+  data.append("fvv", "1");
+  data.append("draftResponse", "[]");
+  data.append("pageHistory", "0");
+
+  // 중복 클릭 방지
+  submitButton.disabled = true;
+  submitButton.textContent = "전달 중...";
+
+  try {
+    // Google Forms에 제출
+    await fetch(RSVP_FORM_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      body: data.toString()
+    });
+
+    // 완료 화면
+    form.innerHTML = `
+      <div class="rsvp-success">
+        <div style="font-size: 32px; margin-bottom: 16px;">
+          ♡
+        </div>
+        <h3>Thank You!</h3>
+        <p>
+          소중한 응답을 보내주셔서 감사합니다.<br>
+          결혼식 날 뵙겠습니다.
+        </p>
+      </div>
+    `;
+
+  } catch (error) {
+    submitButton.disabled = false;
+    submitButton.textContent = originalText;
+
+    alert("전송 중 문제가 발생했습니다. 다시 시도해 주세요.");
+  }
+});
