@@ -139,9 +139,9 @@ the beginning of our new journey together.`
       aspect: "portrait"
     },
     {
-      full: "assets/images/HO_00185.jpg",
-      opt: "assets/images/opt_HO_00185.jpg",
-      thumb: "assets/images/opt_HO_00185.jpg",
+      full: "assets/images/HO_00185-1.jpg",
+      opt: "assets/images/HO_00185-1.jpg",
+      thumb: "assets/images/HO_00185-1.jpg",
       alt: "웨딩 화보 2",
       aspect: "portrait"
     },
@@ -255,6 +255,20 @@ the beginning of our new journey together.`
       opt: "assets/images/opt_FullSizeRender__3_.jpeg",
       thumb: "assets/images/opt_FullSizeRender__3_.jpeg",
       alt: "웨딩 화보 18",
+      aspect: "portrait"
+    },
+    {
+      full: "assets/images/HO_01083-1.jpg",
+      opt: "assets/images/HO_01083-1.jpg",
+      thumb: "assets/images/HO_01083-1.jpg",
+      alt: "웨딩 화보 19",
+      aspect: "portrait"
+    },
+    {
+      full: "assets/images/HO_02448-1.jpg",
+      opt: "assets/images/HO_02448-1.jpg",
+      thumb: "assets/images/HO_02448-1.jpg",
+      alt: "웨딩 화보 20",
       aspect: "portrait"
     }
   ],
