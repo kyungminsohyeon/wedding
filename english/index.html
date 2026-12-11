@@ -400,78 +400,79 @@
     <section class="rsvp-section" id="rsvp">
       <div class="reveal">
         <span class="section-tag">RSVP</span>
-        <h2 class="section-title">참석 여부 전달하기</h2>
+        <h2 class="section-title">Confirming attendance</h2>
       </div>
       <div class="rsvp-card reveal">
         <p class="rsvp-desc">
-          원활한 연회 및 예식 준비를 위해<br>
-          참석 여부를 미리 알려주시면 감사하겠습니다.
+          To help us ensure a smooth event and wedding ceremony, <br>
+          please let us know whether or not you will be able to attend.
         </p>
         <form class="rsvp-form" id="rsvpForm">
           <!-- 구분 선택 -->
-          <label class="form-label">참석 여부</label>
+          <label class="form-label">Are you able to attend?</label>
           <div class="radio-group">
             <label class="radio-btn-label">
               <input type="radio" name="rsvpAttendance" value="참석합니다. Yes" checked required>
-              참석 가능
+              Available to attend
             </label>
 
             <label class="radio-btn-label">
-              <input type="radio" name="rsvpAttendance" value="참석하지 않습니다 No">
-              마음으로 축하 (불참)
+              <input type="radio" name="rsvpAttendance" value="참석하지 않습니다. No">
+              Congratulations in spirit (unable to attend)
             </label>
           </div>
-      </div>
 
-      <!-- 참석자 성함 -->
-      <div class="form-group">
-        <label class="form-label" for="rsvpName">
-          성함
-        </label>
-        <input type="text" id="rsvpName" name="rsvpName" class="form-input" placeholder="참석하는 분들의 성함을 입력해 주세요" required>
-      </div>
+          <!-- 참석자 성함 -->
+          <div class="form-group">
+            <label class="form-label" for="rsvpName">
+              What is your name?
+            </label>
+            <input type="text" id="rsvpName" name="rsvpName" class="form-input"
+              placeholder="Please enter the names of the attendees." required>
+          </div>
 
-      <!-- 동행 인원 -->
-      <div class="form-group">
-        <label class="form-label" for="rsvpCount">
-          동행 인원 (본인 포함)
-        </label>
-        <select id="rsvpCount" name="rsvpCount" class="form-select" required>
-          <option value="1">1명 (본인)</option>
-          <option value="2">2명</option>
-          <option value="3">3명</option>
-          <option value="4명 이상 (4+ guests)">4명 이상</option>
-        </select>
-      </div>
+          <!-- 동행 인원 -->
+          <div class="form-group">
+            <label class="form-label" for="rsvpCount">
+              The number of guests including you
+            </label>
+            <select id="rsvpCount" name="rsvpCount" class="form-select" required>
+              <option value="1">1 (Only you)</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4명 이상 (4+ guests)">4 or more</option>
+            </select>
+          </div>
 
-      <!-- 식사 여부 -->
-      <div class="form-group">
-        <label class="form-label" for="rsvpMeal">
-          식사 여부
-        </label>
-        <select id="rsvpMeal" name="rsvpMeal" class="form-select" required>
-          <option value="식사 예정 Yes">식사 예정</option>
-          <option value="식사 안 함 No">식사 안 함</option>
-          <option value="미정 TBD">미정</option>
-        </select>
-      </div>
+          <!-- 식사 여부 -->
+          <div class="form-group">
+            <label class="form-label" for="rsvpMeal">
+              Will you be joining us for lunch?
+            </label>
+            <select id="rsvpMeal" name="rsvpMeal" class="form-select" required>
+              <option value="식사 예정 Yes">Yes</option>
+              <option value="식사 안 함 No">No</option>
+              <option value="미정 TBD">TBD</option>
+            </select>
+          </div>
 
-      <!-- 전달 사항 -->
-      <div class="form-group">
-        <label class="form-label" for="rsvpMemo">
-          전달 사항 (선택)
-        </label>
-        <textarea id="rsvpMemo" name="rsvpMemo" class="form-textarea"
-          placeholder="신랑 신부에게 전하고 싶은 한마디나 기타 사항을 적어주세요."></textarea>
-      </div>
+          <!-- 전달 사항 -->
+          <div class="form-group">
+            <label class="form-label" for="rsvpMemo">
+              Note to the host (Optional)
+            </label>
+            <textarea id="rsvpMemo" name="rsvpMemo" class="form-textarea"
+              placeholder="Please leave a message for the bride and groom or any other notes."></textarea>
+          </div>
 
-      <!-- 제출 버튼 -->
-      <button type="submit" class="submit-btn">
-        참석 여부 전달하기
-      </button>
-      </form>
+          <!-- 제출 버튼 -->
+          <button type="submit" class="submit-btn">
+            Confirming attendance
+          </button>
+        </form>
       </div>
     </section>
+    </div>
 
 
     <!-- =======================================================================

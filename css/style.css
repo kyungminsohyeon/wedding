@@ -1688,6 +1688,37 @@ section {
   border-color: var(--accent);
 }
 
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238c847c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+.rsvp-success {
+  text-align: center;
+  padding: 24px 12px;
+}
+
+.rsvp-success h3 {
+  font-family: var(--font-en-serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.rsvp-success p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-sub);
+  word-break: keep-all;
+}
+
 .form-textarea {
   resize: vertical;
   min-height: 80px;

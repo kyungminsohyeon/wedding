@@ -1505,6 +1505,62 @@ function applyStaticTranslations() {
   const rsvpOpenA = document.querySelector('.rsvp-card div a');
   if (rsvpOpenA) rsvpOpenA.textContent = t.rsvpOpenNew;
 
+  if (currentLanguage === 'en') {
+    const rsvpForm = document.getElementById('rsvpForm');
+    if (rsvpForm) {
+      const attendanceLabel = rsvpForm.querySelector(':scope > .form-label');
+      if (attendanceLabel) attendanceLabel.textContent = 'Are you able to attend?';
+
+      const radioLabels = rsvpForm.querySelectorAll('.radio-btn-label');
+      radioLabels.forEach((label) => {
+        const input = label.querySelector('input[name="rsvpAttendance"]');
+        if (!input) return;
+        const textNode = Array.from(label.childNodes).find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+        const targetText = input.value.includes('Yes')
+          ? ' Available to attend'
+          : ' Congratulations in spirit (unable to attend)';
+        if (textNode) {
+          textNode.textContent = targetText;
+        }
+      });
+
+      const nameLabel = rsvpForm.querySelector('label[for="rsvpName"]');
+      if (nameLabel) nameLabel.textContent = 'What is your name?';
+      const nameInput = document.getElementById('rsvpName');
+      if (nameInput) nameInput.placeholder = 'Please enter the names of the attendees.';
+
+      const countLabel = rsvpForm.querySelector('label[for="rsvpCount"]');
+      if (countLabel) countLabel.textContent = 'The number of guests including you';
+      const countSelect = document.getElementById('rsvpCount');
+      if (countSelect) {
+        const opt1 = countSelect.querySelector('option[value="1"]');
+        if (opt1) opt1.textContent = '1 (Only you)';
+        const opt4 = countSelect.querySelector('option[value*="4"]');
+        if (opt4) opt4.textContent = '4 or more';
+      }
+
+      const mealLabel = rsvpForm.querySelector('label[for="rsvpMeal"]');
+      if (mealLabel) mealLabel.textContent = 'Will you be joining us for lunch?';
+      const mealSelect = document.getElementById('rsvpMeal');
+      if (mealSelect) {
+        const optYes = mealSelect.querySelector('option[value*="Yes"]');
+        if (optYes) optYes.textContent = 'Yes';
+        const optNo = mealSelect.querySelector('option[value*="No"]');
+        if (optNo) optNo.textContent = 'No';
+        const optTbd = mealSelect.querySelector('option[value*="TBD"]');
+        if (optTbd) optTbd.textContent = 'TBD';
+      }
+
+      const memoLabel = rsvpForm.querySelector('label[for="rsvpMemo"]');
+      if (memoLabel) memoLabel.textContent = 'Note to the host (Optional)';
+      const memoInput = document.getElementById('rsvpMemo');
+      if (memoInput) memoInput.placeholder = 'Please leave a message for the bride and groom or any other notes.';
+
+      const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.textContent = 'Confirming attendance';
+    }
+  }
+
   // 공유
   const shareSec = document.getElementById('share');
   if (shareSec) {
@@ -1641,9 +1697,11 @@ form.addEventListener("submit", async (e) => {
   data.append("draftResponse", "[]");
   data.append("pageHistory", "0");
 
+  const isEn = currentLanguage === 'en';
+
   // 중복 클릭 방지
   submitButton.disabled = true;
-  submitButton.textContent = "전달 중...";
+  submitButton.textContent = isEn ? "Submitting..." : "전달 중...";
 
   try {
     // Google Forms에 제출
@@ -1657,7 +1715,23 @@ form.addEventListener("submit", async (e) => {
     });
 
     // 완료 화면
-    form.innerHTML = `
+    const rsvpDesc = document.querySelector(".rsvp-desc");
+    if (rsvpDesc) rsvpDesc.style.display = "none";
+
+    form.innerHTML = isEn
+      ? `
+      <div class="rsvp-success">
+        <div style="font-size: 32px; margin-bottom: 16px;">
+          ♡
+        </div>
+        <h3>Thank You!</h3>
+        <p>
+          Thank you for your thoughtful response.<br>
+          We look forward to seeing you on our wedding day.
+        </p>
+      </div>
+    `
+      : `
       <div class="rsvp-success">
         <div style="font-size: 32px; margin-bottom: 16px;">
           ♡
@@ -1674,6 +1748,6 @@ form.addEventListener("submit", async (e) => {
     submitButton.disabled = false;
     submitButton.textContent = originalText;
 
-    alert("전송 중 문제가 발생했습니다. 다시 시도해 주세요.");
+    alert(isEn ? "Something went wrong while submitting. Please try again." : "전송 중 문제가 발생했습니다. 다시 시도해 주세요.");
   }
 });
